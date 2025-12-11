@@ -71,7 +71,7 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
         processed_layers.append(binary_alpha_layer)
 
         w0, h0, w1, h1 = l, t, l+w, t+h
-        bounding_boxs.append(w0, h0, w1, h1)
+        bounding_boxs.append([w0, h0, w1, h1])
 
     return zip(processed_layers, bounding_boxs)
 

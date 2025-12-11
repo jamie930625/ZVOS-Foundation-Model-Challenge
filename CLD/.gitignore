@@ -174,6 +174,7 @@ evaluation
 BACKUP
 exps
 
+piccollage_captions_qwen.json
 # not ignore the following files
 !assets/teaser.png
 !assets/natural_image_data/*/*.png

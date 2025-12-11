@@ -768,7 +768,8 @@ class CustomFluxPipelineCfgLayer(CustomFluxPipeline):
 
         pixel_grey = torch.zeros(size=(bs*n_frames, 3, height*8, width*8), device=latents.device, dtype=latents.dtype)
         # latent_grey = self.vae.encode(pixel_grey).latent_dist.sample()
-        latent_grey = encode_in_chunks(self.vae, pixel_grey, chunk=16)
+        torch.cuda.empty_cache()
+        latent_grey = encode_in_chunks(self.vae, pixel_grey, chunk=1)
         latent_grey = (latent_grey - self.vae.config.shift_factor) * self.vae.config.scaling_factor
         latent_grey = latent_grey.view(bs, n_frames, channel_latent, height, width)  # [bs, f, c_latent, h, w]
         

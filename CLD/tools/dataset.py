@@ -127,7 +127,6 @@ class LayoutTrainDataset(Dataset):
     
 class PicCollageDataset(Dataset):
     def __init__(self, split="train"):
-
         self.dataset = load_dataset("WalkerHsu/DLCV2025_final_project_piccollage", split=split)
         self.to_tensor = T.ToTensor()
 
@@ -137,52 +136,103 @@ class PicCollageDataset(Dataset):
     def __getitem__(self, idx):
         item = self.dataset[idx]
 
+        # 輔助函式：處理 RGBA 轉 RGB (背景填灰)
         def rgba2rgb(img_RGBA):
             img_RGB = Image.new("RGB", img_RGBA.size, (128, 128, 128))
             img_RGB.paste(img_RGBA, mask=img_RGBA.split()[3])
             return img_RGB
 
+        # 輔助函式：讀取圖片
         def get_img(x):
             if isinstance(x, str):
                 img_RGBA = Image.open(x).convert("RGBA")
-                img_RGB = rgba2rgb(img_RGBA)
             else:
                 img_RGBA = x.convert("RGBA")
-                img_RGB = rgba2rgb(img_RGBA)
-
+            img_RGB = rgba2rgb(img_RGBA)
             return img_RGBA, img_RGB
-        
+
+        # 1. 處理 Whole Image (Preview)
         whole_img_RGBA, whole_img_RGB = get_img(item["preview"])
         
-        H = item["canvas_height"]
-        W = item["canvas_width"]
+        # 取得原始 preview 的尺寸
+        W_preview, H_preview = whole_img_RGBA.size
         
-        canvas_RGBA = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        canvas_RGB = Image.new("RGB", (W, H), (128, 128, 128))
+        # 【重要修正 A】: 確保長寬是 32 的倍數 (DiT/VAE 模型需求)
+        # 我們微調 preview 的尺寸，讓它能被 32 整除
+        target_W = (W_preview // 32) * 32
+        target_H = (H_preview // 32) * 32
         
+        # 如果尺寸不是 32 倍數，進行微幅 Resize
+        if (target_W != W_preview) or (target_H != H_preview):
+            whole_img_RGBA = whole_img_RGBA.resize((target_W, target_H), Image.BILINEAR)
+            whole_img_RGB = whole_img_RGB.resize((target_W, target_H), Image.BILINEAR)
+            
+        # 這是我們統一的目標畫布尺寸
+        W, H = target_W, target_H
 
-        base_layout = [0, 0, W - 1, H - 1]
+        # 取得原始 Canvas 資訊 (用來計算 Bbox 縮放比例)
+        # 因為 preview 圖可能跟 canvas_width/height 不一樣大
+        orig_canvas_H = item["canvas_height"]
+        orig_canvas_W = item["canvas_width"]
+        
+        scale_w = W / orig_canvas_W
+        scale_h = H / orig_canvas_H
+
+        # 2. 初始化列表 (放入底圖)
+        # 注意：這裡的 base_layout 也要用新尺寸
+        base_layout = [0, 0, W - 1, H - 1] 
 
         layer_image_RGBA = [self.to_tensor(whole_img_RGBA)]
         layer_image_RGB  = [self.to_tensor(whole_img_RGB)]
         layout = [base_layout]
 
-
+        # 3. 迴圈處理各個圖層
         for layer, bounding_box in prepare_layers_from_crello_sample(item):
-            canvas_RGBA, canvas_RGB = get_img(layer)
+            # 讀取原始素材小圖
+            elem_RGBA, elem_RGB = get_img(layer)
             
+            # 取得原始 BBox
             w0, h0, w1, h1 = bounding_box
+            
+            # 【重要修正 B】: 將 BBox 映射到我們的新畫布尺寸 (W, H)
+            new_w0 = int(w0 * scale_w)
+            new_h0 = int(h0 * scale_h)
+            new_w1 = int(w1 * scale_w)
+            new_h1 = int(h1 * scale_h)
+            
+            # 計算素材在畫面上的實際大小
+            elem_w = new_w1 - new_w0
+            elem_h = new_h1 - new_h0
+            
+            # 防呆：如果縮放後尺寸 <= 0，跳過
+            if elem_w <= 0 or elem_h <= 0:
+                continue
 
+            # 將素材 Resize 到正確大小
+            if elem_RGBA.size != (elem_w, elem_h):
+                elem_RGBA = elem_RGBA.resize((elem_w, elem_h), Image.BILINEAR)
+                elem_RGB = elem_RGB.resize((elem_w, elem_h), Image.BILINEAR)
+
+            # 【核心修正 C】: 建立全尺寸透明畫布，並貼上素材
+            # 這樣每個圖層輸出的 Tensor 都是 [C, H, W]，stack 就不會報錯
+            canvas_RGBA = Image.new("RGBA", (W, H), (0, 0, 0, 0)) # 全透明背景
+            canvas_RGB = Image.new("RGB", (W, H), (128, 128, 128)) # 灰色背景 (給 RGB 通道用)
+            
+            # 貼上圖片 (注意使用 mask 確保去背效果)
+            canvas_RGBA.paste(elem_RGBA, (new_w0, new_h0), elem_RGBA)
+            canvas_RGB.paste(elem_RGB, (new_w0, new_h0)) # RGB 層通常直接貼
+
+            # 加入列表
             layer_image_RGBA.append(self.to_tensor(canvas_RGBA))
             layer_image_RGB.append(self.to_tensor(canvas_RGB))
-            layout.append([w0, h0, w1, h1])
+            layout.append([new_w0, new_h0, new_w1, new_h1])
 
         return {
-            "pixel_RGBA": layer_image_RGBA,
-            "pixel_RGB": layer_image_RGB,
+            "pixel_RGBA": layer_image_RGBA, # 修正後，這裡所有 Tensor 形狀都是 [4, H, W]
+            "pixel_RGB": layer_image_RGB,   # 修正後，這裡所有 Tensor 形狀都是 [3, H, W]
             "whole_img": whole_img_RGB,
             "caption": "",
             "height": H,
             "width": W,
-            "layout": layout, # bounding box
+            "layout": layout, 
         }

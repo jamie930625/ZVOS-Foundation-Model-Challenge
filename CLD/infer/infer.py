@@ -1,5 +1,13 @@
 import os
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+import torch
+
+# 檢查 CUDA 是否可用
+print(f"CUDA available: {torch.cuda.is_available()}")
+
+# 檢查當前設備名稱
+if torch.cuda.is_available():
+    print(f"Device name: {torch.cuda.get_device_name(0)}")
 import numpy as np
 import torch
 import argparse
@@ -105,7 +113,6 @@ def initialize_pipeline(config):
     print("[INFO] Loading pipeline LoRA weights...", flush=True)
     pipeline.load_lora_weights(config['lora_ckpt'], adapter_name="layer")
     print("[INFO] Successfully loaded pipeline LoRA weights.", flush=True)
-
     return pipeline
 
 # Calculate layer boxes
@@ -116,8 +123,8 @@ def get_input_box(layer_boxes):
         min_col, max_col = layer_box[0], layer_box[2]
         quantized_min_row = (min_row // 16) * 16
         quantized_min_col = (min_col // 16) * 16
-        quantized_max_row = ((max_row // 16) + 1) * 16
-        quantized_max_col = ((max_col // 16) + 1) * 16
+        quantized_max_col = max_col if max_col % 16 == 0 else ((max_col // 16) + 1) * 16
+        quantized_max_row = max_row if max_row % 16 == 0 else ((max_row // 16) + 1) * 16
 
         list_layer_box.append((quantized_min_col, quantized_min_row, quantized_max_col, quantized_max_row))
     return list_layer_box
@@ -154,7 +161,7 @@ def inference_layout(config):
     pipeline = initialize_pipeline(config)
 
     # dataset = LayoutTrainDataset(config['data_dir'], split="test")
-    dataset = PicCollageDataset(split = "test")
+    dataset = PicCollageDataset(split = "train")
     loader = DataLoader(dataset, batch_size=1, shuffle=False, num_workers=0, collate_fn=collate_fn)
 
     generator = torch.Generator(device=torch.device("cuda")).manual_seed(config['seed'])
@@ -170,18 +177,19 @@ def inference_layout(config):
         layer_boxes = get_input_box(batch["layout"][0]) 
 
         # Generate layers using pipeline
-        x_hat, image, latents = pipeline(
-            prompt=caption,
-            adapter_image=adapter_img,
-            adapter_conditioning_scale=0.9,
-            validation_box=layer_boxes,
-            generator=generator,
-            height=height,
-            width=width,
-            guidance_scale=config.get('cfg', 4.0),
-            num_layers=len(layer_boxes),
-            sdxl_vae=transp_vae,  # Use transparent VAE
-        )
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+            x_hat, image, latents = pipeline(
+                prompt=caption,
+                adapter_image=adapter_img,
+                adapter_conditioning_scale=0.9,
+                validation_box=layer_boxes,
+                generator=generator,
+                height=height,
+                width=width,
+                guidance_scale=config.get('cfg', 4.0),
+                num_layers=len(layer_boxes),
+                sdxl_vae=transp_vae,  # Use transparent VAE
+            )
 
         # Adjust x_hat range from [-1, 1] to [0, 1]
         x_hat = (x_hat + 1) / 2
