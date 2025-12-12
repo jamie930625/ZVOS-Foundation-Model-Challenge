@@ -1,0 +1,1416 @@
+[
+  {
+    "id": "589b107395a7a863ddcc47d8",
+    "image": "589b107395a7a863ddcc47d8.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [48, 113, 957, 880], \"layer_index\": \"L1\"}, {\"bbox_2d\": [198, 329, 801, 671], \"layer_index\": \"L2\"}, {\"bbox_2d\": [215, 346, 785, 653], \"layer_index\": \"L3\"}, {\"bbox_2d\": [435, 385, 564, 402], \"layer_index\": \"L4\"}, {\"bbox_2d\": [435, 599, 564, 616], \"layer_index\": \"L5\"}, {\"bbox_2d\": [253, 484, 735, 566], \"layer_index\": \"L6\"}, {\"bbox_2d\": [268, 426, 728, 490], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ad0b10c4b568b8eec687531",
+    "image": "5ad0b10c4b568b8eec687531.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 70, 959, 931], \"layer_index\": \"L0\"}, {\"bbox_2d\": [756, 69, 924, 609], \"layer_index\": \"L1\"}, {\"bbox_2d\": [851, 373, 908, 484], \"layer_index\": \"L2\"}, {\"bbox_2d\": [794, 387, 878, 480], \"layer_index\": \"L3\"}, {\"bbox_2d\": [688, 218, 908, 305], \"layer_index\": \"L4\"}, {\"bbox_2d\": [781, 397, 783, 471], \"layer_index\": \"L5\"}, {\"bbox_2d\": [830, 344, 856, 347], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5efdd4a3499b85dcc7603ac3",
+    "image": "5efdd4a3499b85dcc7603ac3.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [318, 236, 689, 398], \"layer_index\": \"L0\"}, {\"bbox_2d\": [310, 177, 689, 319], \"layer_index\": \"L1\"}, {\"bbox_2d\": [274, 482, 735, 808], \"layer_index\": \"L2\"}, {\"bbox_2d\": [306, 393, 694, 482], \"layer_index\": \"L3\"}, {\"bbox_2d\": [293, 490, 704, 609], \"layer_index\": \"L4\"}, {\"bbox_2d\": [380, 388, 623, 501], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5bd827cd78e1194aa645b310",
+    "image": "5bd827cd78e1194aa645b310.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [592, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [59, 95, 447, 142], \"layer_index\": \"L2\"}, {\"bbox_2d\": [59, 223, 765, 797], \"layer_index\": \"L3\"}, {\"bbox_2d\": [807, 804, 1000, 809], \"layer_index\": \"L4\"}, {\"bbox_2d\": [59, 867, 434, 913], \"layer_index\": \"L5\"}, {\"bbox_2d\": [625, 740, 917, 934], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5931459e95a7a863ddcdceb0",
+    "image": "5931459e95a7a863ddcdceb0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [291, 218, 900, 785], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 0, 191, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [48, 54, 146, 238], \"layer_index\": \"L4\"}, {\"bbox_2d\": [33, 141, 217, 319], \"layer_index\": \"L5\"}, {\"bbox_2d\": [835, 735, 969, 919], \"layer_index\": \"L6\"}, {\"bbox_2d\": [406, 836, 780, 953], \"layer_index\": \"L7\"}, {\"bbox_2d\": [103, 60, 1000, 178], \"layer_index\": \"L8\"}, {\"bbox_2d\": [50, 87, 136, 195], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5eec8faa499b85dcc7dfede0",
+    "image": "5eec8faa499b85dcc7dfede0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 564, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [191, 497, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [191, 0, 705, 660], \"layer_index\": \"L2\"}, {\"bbox_2d\": [224, 749, 605, 927], \"layer_index\": \"L3\"}, {\"bbox_2d\": [632, 0, 910, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [848, 0, 948, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [0, 0, 0, 1000], \"layer_index\": \"L6\"}, {\"bbox_2d\": [726, 0, 989, 1000], \"layer_index\": \"L7\"}, {\"bbox_2d\": [214, 105, 604, 445], \"layer_index\": \"L8\"}, {\"bbox_2d\": [0, 1000, 69, 1000], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59006c2095a7a863ddcd24a1",
+    "image": "59006c2095a7a863ddcd24a1.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 966], \"layer_index\": \"L0\"}, {\"bbox_2d\": [40, 135, 950, 849], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 961, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [406, 886, 1000, 960], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 0, 367, 90], \"layer_index\": \"L4\"}, {\"bbox_2d\": [15, 971, 971, 987], \"layer_index\": \"L5\"}, {\"bbox_2d\": [449, 901, 985, 942], \"layer_index\": \"L6\"}, {\"bbox_2d\": [335, 668, 661, 714], \"layer_index\": \"L7\"}, {\"bbox_2d\": [166, 264, 826, 636], \"layer_index\": \"L8\"}, {\"bbox_2d\": [13, 18, 360, 68], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592e7b1d95a7a863ddcda7f6",
+    "image": "592e7b1d95a7a863ddcda7f6.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 627, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [245, 203, 591, 841], \"layer_index\": \"L2\"}, {\"bbox_2d\": [249, 582, 431, 622], \"layer_index\": \"L3\"}, {\"bbox_2d\": [56, 367, 597, 576], \"layer_index\": \"L4\"}, {\"bbox_2d\": [431, 600, 551, 605], \"layer_index\": \"L5\"}, {\"bbox_2d\": [116, 600, 236, 605], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "590af69a95a7a863ddcd6ab0",
+    "image": "590af69a95a7a863ddcd6ab0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [41, 0, 810, 901], \"layer_index\": \"L0\"}, {\"bbox_2d\": [47, 49, 954, 939], \"layer_index\": \"L1\"}, {\"bbox_2d\": [438, 640, 561, 676], \"layer_index\": \"L2\"}, {\"bbox_2d\": [230, 0, 811, 400], \"layer_index\": \"L3\"}, {\"bbox_2d\": [203, 376, 794, 607], \"layer_index\": \"L4\"}, {\"bbox_2d\": [286, 321, 712, 340], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5d972ca9abc8ea6d1c54e002",
+    "image": "5d972ca9abc8ea6d1c54e002.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [263, 138, 752, 250], \"layer_index\": \"L1\"}, {\"bbox_2d\": [214, 162, 799, 221], \"layer_index\": \"L2\"}, {\"bbox_2d\": [162, 296, 875, 838], \"layer_index\": \"L3\"}, {\"bbox_2d\": [173, 354, 821, 704], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f153d20499b85dcc755690b",
+    "image": "5f153d20499b85dcc755690b.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [649, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [300, 0, 651, 995], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 302, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [503, 194, 651, 806], \"layer_index\": \"L3\"}, {\"bbox_2d\": [852, 194, 1000, 806], \"layer_index\": \"L4\"}, {\"bbox_2d\": [521, 630, 635, 741], \"layer_index\": \"L5\"}, {\"bbox_2d\": [870, 630, 983, 741], \"layer_index\": \"L6\"}, {\"bbox_2d\": [649, 0, 651, 1000], \"layer_index\": \"L7\"}, {\"bbox_2d\": [299, 0, 300, 1000], \"layer_index\": \"L8\"}, {\"bbox_2d\": [514, 292, 644, 537], \"layer_index\": \"L9\"}, {\"bbox_2d\": [538, 537, 620, 597], \"layer_index\": \"L10\"}, {\"bbox_2d\": [31, 287, 271, 537], \"layer_index\": \"L11\"}, {\"bbox_2d\": [861, 292, 998, 537], \"layer_index\": \"L12\"}, {\"bbox_2d\": [54, 620, 243, 671], \"layer_index\": \"L13\"}, {\"bbox_2d\": [66, 690, 231, 764], \"layer_index\": \"L14\"}, {\"bbox_2d\": [880, 537, 979, 597], \"layer_index\": \"L15\"}]"
+      }
+    ]
+  },
+  {
+    "id": "595275e295a7a863ddcdf0f0",
+    "image": "595275e295a7a863ddcdf0f0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [76, 0, 925, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [227, 78, 773, 921], \"layer_index\": \"L2\"}, {\"bbox_2d\": [257, 126, 743, 874], \"layer_index\": \"L3\"}, {\"bbox_2d\": [287, 172, 713, 828], \"layer_index\": \"L4\"}, {\"bbox_2d\": [892, 878, 978, 926], \"layer_index\": \"L5\"}, {\"bbox_2d\": [19, 93, 59, 178], \"layer_index\": \"L6\"}, {\"bbox_2d\": [469, 946, 530, 975], \"layer_index\": \"L7\"}, {\"bbox_2d\": [184, 434, 818, 531], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e6a34bfb04a3d1f19b302c6",
+    "image": "5e6a34bfb04a3d1f19b302c6.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [200, 0, 1000, 360], \"layer_index\": \"L0\"}, {\"bbox_2d\": [202, 361, 999, 785], \"layer_index\": \"L1\"}, {\"bbox_2d\": [48, 170, 154, 785], \"layer_index\": \"L2\"}, {\"bbox_2d\": [194, 880, 505, 899], \"layer_index\": \"L3\"}]"
+      }
+    ]
+  },
+  {
+    "id": "591589c295a7a863ddcd84a5",
+    "image": "591589c295a7a863ddcd84a5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 152, 888, 848], \"layer_index\": \"L1\"}, {\"bbox_2d\": [75, 603, 794, 607], \"layer_index\": \"L2\"}, {\"bbox_2d\": [75, 387, 794, 390], \"layer_index\": \"L3\"}, {\"bbox_2d\": [69, 753, 781, 808], \"layer_index\": \"L4\"}, {\"bbox_2d\": [69, 442, 700, 573], \"layer_index\": \"L5\"}, {\"bbox_2d\": [69, 187, 681, 333], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58ab164b95a7a863ddcc76b0",
+    "image": "58ab164b95a7a863ddcc76b0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [70, 75, 930, 924], \"layer_index\": \"L2\"}, {\"bbox_2d\": [250, 146, 735, 246], \"layer_index\": \"L3\"}, {\"bbox_2d\": [174, 727, 826, 836], \"layer_index\": \"L4\"}, {\"bbox_2d\": [253, 401, 760, 495], \"layer_index\": \"L5\"}, {\"bbox_2d\": [768, 378, 876, 486], \"layer_index\": \"L6\"}, {\"bbox_2d\": [136, 378, 244, 486], \"layer_index\": \"L7\"}, {\"bbox_2d\": [616, 760, 772, 796], \"layer_index\": \"L8\"}, {\"bbox_2d\": [431, 760, 585, 796], \"layer_index\": \"L9\"}, {\"bbox_2d\": [217, 761, 405, 797], \"layer_index\": \"L10\"}, {\"bbox_2d\": [122, 549, 874, 708], \"layer_index\": \"L11\"}, {\"bbox_2d\": [359, 418, 651, 462], \"layer_index\": \"L12\"}, {\"bbox_2d\": [196, 274, 816, 353], \"layer_index\": \"L13\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5a2306a8d8141396fe9a858f",
+    "image": "5a2306a8d8141396fe9a858f.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [58, 176, 940, 823], \"layer_index\": \"L1\"}, {\"bbox_2d\": [610, 556, 878, 820], \"layer_index\": \"L2\"}, {\"bbox_2d\": [125, 670, 572, 758], \"layer_index\": \"L3\"}, {\"bbox_2d\": [495, 418, 593, 578], \"layer_index\": \"L4\"}, {\"bbox_2d\": [52, 417, 490, 587], \"layer_index\": \"L5\"}, {\"bbox_2d\": [122, 258, 698, 338], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5d95f899abc8ea6d1c0cdc8f",
+    "image": "5d95f899abc8ea6d1c0cdc8f.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [404, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 501, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [153, 0, 428, 267], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 267, 451, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 0, 475, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [71, 354, 540, 729], \"layer_index\": \"L5\"}, {\"bbox_2d\": [203, 208, 412, 300], \"layer_index\": \"L6\"}, {\"bbox_2d\": [212, 317, 399, 325], \"layer_index\": \"L7\"}, {\"bbox_2d\": [212, 192, 399, 200], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c6c0cf385ea3c16f965e8cb",
+    "image": "5c6c0cf385ea3c16f965e8cb.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [63, 0, 937, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 349, 961, 931], \"layer_index\": \"L2\"}, {\"bbox_2d\": [235, 788, 775, 821], \"layer_index\": \"L3\"}, {\"bbox_2d\": [235, 834, 775, 867], \"layer_index\": \"L4\"}, {\"bbox_2d\": [235, 880, 775, 912], \"layer_index\": \"L5\"}, {\"bbox_2d\": [213, 142, 259, 163], \"layer_index\": \"L6\"}, {\"bbox_2d\": [741, 142, 787, 163], \"layer_index\": \"L7\"}, {\"bbox_2d\": [703, 330, 749, 351], \"layer_index\": \"L8\"}, {\"bbox_2d\": [251, 330, 297, 351], \"layer_index\": \"L9\"}, {\"bbox_2d\": [83, 132, 936, 358], \"layer_index\": \"L10\"}, {\"bbox_2d\": [73, 130, 926, 356], \"layer_index\": \"L11\"}, {\"bbox_2d\": [297, 744, 705, 767], \"layer_index\": \"L12\"}, {\"bbox_2d\": [285, 783, 715, 919], \"layer_index\": \"L13\"}, {\"bbox_2d\": [234, 134, 769, 172], \"layer_index\": \"L14\"}, {\"bbox_2d\": [306, 321, 697, 359], \"layer_index\": \"L15\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ea9784c499b85dcc7da15da",
+    "image": "5ea9784c499b85dcc7da15da.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [405, 279, 595, 860], \"layer_index\": \"L1\"}, {\"bbox_2d\": [459, 425, 542, 546], \"layer_index\": \"L2\"}, {\"bbox_2d\": [204, 454, 398, 613], \"layer_index\": \"L3\"}, {\"bbox_2d\": [600, 454, 792, 613], \"layer_index\": \"L4\"}, {\"bbox_2d\": [468, 540, 563, 600], \"layer_index\": \"L5\"}, {\"bbox_2d\": [603, 638, 790, 648], \"layer_index\": \"L6\"}, {\"bbox_2d\": [206, 413, 392, 422], \"layer_index\": \"L7\"}, {\"bbox_2d\": [206, 638, 392, 648], \"layer_index\": \"L8\"}, {\"bbox_2d\": [603, 413, 790, 422], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5931166995a7a863ddcdc7cd",
+    "image": "5931166995a7a863ddcdc7cd.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [687, 758, 759, 862], \"layer_index\": \"L1\"}, {\"bbox_2d\": [568, 34, 594, 74], \"layer_index\": \"L2\"}, {\"bbox_2d\": [229, 198, 263, 238], \"layer_index\": \"L3\"}, {\"bbox_2d\": [924, 638, 967, 718], \"layer_index\": \"L4\"}, {\"bbox_2d\": [224, 376, 246, 423], \"layer_index\": \"L5\"}, {\"bbox_2d\": [229, 809, 277, 936], \"layer_index\": \"L6\"}, {\"bbox_2d\": [866, 258, 981, 614], \"layer_index\": \"L7\"}, {\"bbox_2d\": [265, 128, 752, 725], \"layer_index\": \"L8\"}, {\"bbox_2d\": [26, 775, 184, 963], \"layer_index\": \"L9\"}, {\"bbox_2d\": [859, 30, 974, 188], \"layer_index\": \"L10\"}, {\"bbox_2d\": [413, 674, 637, 980], \"layer_index\": \"L11\"}, {\"bbox_2d\": [50, 611, 134, 725], \"layer_index\": \"L12\"}, {\"bbox_2d\": [315, 319, 334, 346], \"layer_index\": \"L13\"}, {\"bbox_2d\": [773, 500, 809, 550], \"layer_index\": \"L14\"}, {\"bbox_2d\": [198, 628, 210, 644], \"layer_index\": \"L15\"}, {\"bbox_2d\": [62, 386, 153, 497], \"layer_index\": \"L16\"}, {\"bbox_2d\": [344, 191, 358, 211], \"layer_index\": \"L17\"}, {\"bbox_2d\": [747, 248, 869, 383], \"layer_index\": \"L18\"}, {\"bbox_2d\": [742, 27, 795, 151], \"layer_index\": \"L19\"}, {\"bbox_2d\": [327, 13, 439, 97], \"layer_index\": \"L20\"}, {\"bbox_2d\": [862, 701, 876, 721], \"layer_index\": \"L21\"}, {\"bbox_2d\": [0, 0, 301, 322], \"layer_index\": \"L22\"}, {\"bbox_2d\": [747, 745, 1000, 1000], \"layer_index\": \"L23\"}, {\"bbox_2d\": [253, 755, 740, 923], \"layer_index\": \"L24\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58891e7095a7a863ddcc2f69",
+    "image": "58891e7095a7a863ddcc2f69.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [295, 0, 330, 29], \"layer_index\": \"L1\"}, {\"bbox_2d\": [670, 846, 705, 886], \"layer_index\": \"L2\"}, {\"bbox_2d\": [360, 200, 699, 693], \"layer_index\": \"L3\"}, {\"bbox_2d\": [935, 107, 961, 286], \"layer_index\": \"L4\"}, {\"bbox_2d\": [119, 961, 280, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [125, 964, 286, 986], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 839, 405, 911], \"layer_index\": \"L7\"}, {\"bbox_2d\": [48, 611, 405, 768], \"layer_index\": \"L8\"}, {\"bbox_2d\": [938, 118, 955, 282], \"layer_index\": \"L9\"}, {\"bbox_2d\": [458, 96, 946, 196], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e907026499b85dcc7d6c0f5",
+    "image": "5e907026499b85dcc7d6c0f5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [169, 0, 831, 19], \"layer_index\": \"L1\"}, {\"bbox_2d\": [169, 900, 831, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [136, 140, 867, 419], \"layer_index\": \"L3\"}, {\"bbox_2d\": [229, 469, 767, 562], \"layer_index\": \"L4\"}, {\"bbox_2d\": [337, 934, 715, 973], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5a218974d8141396fe9a364a",
+    "image": "5a218974d8141396fe9a364a.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [810, 460, 955, 895], \"layer_index\": \"L2\"}, {\"bbox_2d\": [823, 440, 853, 815], \"layer_index\": \"L3\"}, {\"bbox_2d\": [843, 570, 960, 690], \"layer_index\": \"L4\"}, {\"bbox_2d\": [843, 685, 968, 770], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5914289e95a7a863ddcd7d24",
+    "image": "5914289e95a7a863ddcd7d24.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 21, 983, 919], \"layer_index\": \"L0\"}, {\"bbox_2d\": [633, 610, 941, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [66, 0, 385, 377], \"layer_index\": \"L2\"}, {\"bbox_2d\": [69, 903, 505, 953], \"layer_index\": \"L3\"}, {\"bbox_2d\": [71, 447, 928, 614], \"layer_index\": \"L4\"}, {\"bbox_2d\": [640, 50, 934, 67], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "589b388895a7a863ddcc4e6e",
+    "image": "589b388895a7a863ddcc4e6e.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 8, 583, 264], \"layer_index\": \"L2\"}, {\"bbox_2d\": [523, 692, 1000, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [810, 0, 1000, 388], \"layer_index\": \"L4\"}, {\"bbox_2d\": [153, 768, 937, 932], \"layer_index\": \"L5\"}, {\"bbox_2d\": [430, 388, 880, 476], \"layer_index\": \"L6\"}, {\"bbox_2d\": [427, 632, 877, 720], \"layer_index\": \"L7\"}, {\"bbox_2d\": [427, 484, 877, 612], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "589b167895a7a863ddcc4921",
+    "image": "589b167895a7a863ddcc4921.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 999, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [188, 100, 812, 103], \"layer_index\": \"L2\"}, {\"bbox_2d\": [160, 309, 841, 824], \"layer_index\": \"L3\"}, {\"bbox_2d\": [194, 919, 805, 949], \"layer_index\": \"L4\"}, {\"bbox_2d\": [194, 213, 805, 252], \"layer_index\": \"L5\"}, {\"bbox_2d\": [196, 51, 801, 81], \"layer_index\": \"L6\"}, {\"bbox_2d\": [33, 115, 976, 174], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58adafee95a7a863ddcc82c0",
+    "image": "58adafee95a7a863ddcc82c0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 105, 1000, 876], \"layer_index\": \"L0\"}, {\"bbox_2d\": [675, 0, 912, 762], \"layer_index\": \"L1\"}, {\"bbox_2d\": [800, 537, 875, 540], \"layer_index\": \"L2\"}, {\"bbox_2d\": [627, 171, 723, 314], \"layer_index\": \"L3\"}, {\"bbox_2d\": [466, 346, 846, 457], \"layer_index\": \"L4\"}, {\"bbox_2d\": [566, 476, 786, 641], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c629c3785ea3c16f9bfe9b5",
+    "image": "5c629c3785ea3c16f9bfe9b5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [75, 47, 911, 955], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 136, 1000, 810], \"layer_index\": \"L2\"}, {\"bbox_2d\": [130, 198, 889, 632], \"layer_index\": \"L3\"}, {\"bbox_2d\": [119, 384, 878, 528], \"layer_index\": \"L4\"}, {\"bbox_2d\": [478, 729, 521, 752], \"layer_index\": \"L5\"}, {\"bbox_2d\": [345, 368, 662, 385], \"layer_index\": \"L6\"}, {\"bbox_2d\": [397, 772, 610, 790], \"layer_index\": \"L7\"}, {\"bbox_2d\": [456, 516, 550, 539], \"layer_index\": \"L8\"}, {\"bbox_2d\": [533, 0, 1000, 251], \"layer_index\": \"L9\"}, {\"bbox_2d\": [0, 749, 466, 1000], \"layer_index\": \"L10\"}, {\"bbox_2d\": [120, 74, 173, 104], \"layer_index\": \"L11\"}, {\"bbox_2d\": [813, 903, 866, 932], \"layer_index\": \"L12\"}, {\"bbox_2d\": [119, 530, 878, 674], \"layer_index\": \"L13\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f104667499b85dcc783f6af",
+    "image": "5f104667499b85dcc783f6af.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [278, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 366, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [366, 0, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [417, 435, 811, 833], \"layer_index\": \"L3\"}, {\"bbox_2d\": [142, 255, 297, 699], \"layer_index\": \"L4\"}, {\"bbox_2d\": [151, 722, 290, 866], \"layer_index\": \"L5\"}, {\"bbox_2d\": [76, 153, 123, 1000], \"layer_index\": \"L6\"}, {\"bbox_2d\": [89, 319, 113, 866], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5b3f42481eb1c99e2a2346e2",
+    "image": "5b3f42481eb1c99e2a2346e2.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [136, 874, 293, 892], \"layer_index\": \"L1\"}, {\"bbox_2d\": [80, 318, 348, 549], \"layer_index\": \"L2\"}, {\"bbox_2d\": [172, 112, 261, 149], \"layer_index\": \"L3\"}, {\"bbox_2d\": [156, 685, 295, 718], \"layer_index\": \"L4\"}, {\"bbox_2d\": [158, 94, 271, 94], \"layer_index\": \"L5\"}, {\"bbox_2d\": [158, 170, 271, 171], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c6c0cba85ea3c16f964a15d",
+    "image": "5c6c0cba85ea3c16f964a15d.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 999], \"layer_index\": \"L0\"}, {\"bbox_2d\": [500, 375, 873, 520], \"layer_index\": \"L1\"}, {\"bbox_2d\": [59, 671, 391, 779], \"layer_index\": \"L2\"}, {\"bbox_2d\": [497, 288, 747, 348], \"layer_index\": \"L3\"}, {\"bbox_2d\": [59, 134, 377, 178], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5954bda995a7a863ddce14a1",
+    "image": "5954bda995a7a863ddce14a1.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [40, 80, 960, 920], \"layer_index\": \"L1\"}, {\"bbox_2d\": [466, 767, 533, 850], \"layer_index\": \"L2\"}, {\"bbox_2d\": [429, 152, 569, 377], \"layer_index\": \"L3\"}, {\"bbox_2d\": [151, 447, 851, 700], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5efdd2dd499b85dcc75ba0bc",
+    "image": "5efdd2dd499b85dcc75ba0bc.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [5, 96, 992, 902], \"layer_index\": \"L0\"}, {\"bbox_2d\": [190, 167, 844, 842], \"layer_index\": \"L1\"}, {\"bbox_2d\": [269, 250, 766, 772], \"layer_index\": \"L2\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5b76b3361cc8aa5429cd94f5",
+    "image": "5b76b3361cc8aa5429cd94f5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [3, 411, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 335], \"layer_index\": \"L1\"}, {\"bbox_2d\": [783, 75, 1000, 194], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 343, 139, 440], \"layer_index\": \"L3\"}, {\"bbox_2d\": [278, 343, 722, 401], \"layer_index\": \"L4\"}, {\"bbox_2d\": [300, 361, 692, 383], \"layer_index\": \"L5\"}, {\"bbox_2d\": [269, 218, 722, 312], \"layer_index\": \"L6\"}, {\"bbox_2d\": [317, 171, 678, 218], \"layer_index\": \"L7\"}, {\"bbox_2d\": [394, 319, 611, 327], \"layer_index\": \"L8\"}, {\"bbox_2d\": [278, 190, 294, 202], \"layer_index\": \"L9\"}, {\"bbox_2d\": [689, 190, 706, 202], \"layer_index\": \"L10\"}, {\"bbox_2d\": [231, 321, 306, 359], \"layer_index\": \"L11\"}, {\"bbox_2d\": [694, 321, 769, 359], \"layer_index\": \"L12\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f885a9ba637ee11e3498683",
+    "image": "5f885a9ba637ee11e3498683.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [630, 203, 1000, 797], \"layer_index\": \"L1\"}, {\"bbox_2d\": [638, 302, 647, 695], \"layer_index\": \"L2\"}, {\"bbox_2d\": [678, 371, 980, 632], \"layer_index\": \"L3\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5dcbcf1a9fea0cc37406bb5f",
+    "image": "5dcbcf1a9fea0cc37406bb5f.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [778, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [62, 354, 542, 691], \"layer_index\": \"L2\"}, {\"bbox_2d\": [188, 684, 417, 729], \"layer_index\": \"L3\"}, {\"bbox_2d\": [248, 104, 359, 139], \"layer_index\": \"L4\"}, {\"bbox_2d\": [100, 156, 507, 281], \"layer_index\": \"L5\"}, {\"bbox_2d\": [412, 688, 475, 726], \"layer_index\": \"L6\"}, {\"bbox_2d\": [132, 684, 190, 722], \"layer_index\": \"L7\"}, {\"bbox_2d\": [185, 889, 417, 924], \"layer_index\": \"L8\"}, {\"bbox_2d\": [162, 115, 241, 122], \"layer_index\": \"L9\"}, {\"bbox_2d\": [361, 115, 440, 122], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592e7ad795a7a863ddcda797",
+    "image": "592e7ad795a7a863ddcda797.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [132, 1, 587, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 303, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 0, 585, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [91, 985, 227, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [409, 236, 447, 244], \"layer_index\": \"L5\"}, {\"bbox_2d\": [280, 201, 457, 334], \"layer_index\": \"L6\"}, {\"bbox_2d\": [281, 140, 370, 188], \"layer_index\": \"L7\"}, {\"bbox_2d\": [66, 98, 256, 887], \"layer_index\": \"L8\"}, {\"bbox_2d\": [278, 358, 434, 406], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5889919f95a7a863ddcc34f0",
+    "image": "5889919f95a7a863ddcc34f0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 999, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [245, 70, 754, 930], \"layer_index\": \"L2\"}, {\"bbox_2d\": [276, 0, 772, 988], \"layer_index\": \"L3\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59c2259f1350e83293012dd6",
+    "image": "59c2259f1350e83293012dd6.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [13, 15, 986, 985], \"layer_index\": \"L1\"}, {\"bbox_2d\": [242, 260, 756, 896], \"layer_index\": \"L2\"}, {\"bbox_2d\": [181, 233, 807, 849], \"layer_index\": \"L3\"}, {\"bbox_2d\": [270, 482, 744, 658], \"layer_index\": \"L4\"}, {\"bbox_2d\": [42, 92, 967, 138], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e995faa499b85dcc7601d19",
+    "image": "5e995faa499b85dcc7601d19.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 755, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [179, 0, 602, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [667, 56, 999, 954], \"layer_index\": \"L2\"}, {\"bbox_2d\": [224, 508, 572, 766], \"layer_index\": \"L3\"}, {\"bbox_2d\": [256, 349, 542, 548], \"layer_index\": \"L4\"}, {\"bbox_2d\": [286, 205, 560, 250], \"layer_index\": \"L5\"}, {\"bbox_2d\": [255, 777, 618, 852], \"layer_index\": \"L6\"}, {\"bbox_2d\": [256, 272, 523, 274], \"layer_index\": \"L7\"}, {\"bbox_2d\": [256, 169, 523, 170], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58ab108495a7a863ddcc747a",
+    "image": "58ab108495a7a863ddcc747a.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [150, 0, 845, 13], \"layer_index\": \"L2\"}, {\"bbox_2d\": [241, 0, 1000, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [153, 987, 847, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [337, 826, 568, 899], \"layer_index\": \"L5\"}, {\"bbox_2d\": [143, 634, 804, 883], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5bdc48789259f9ba5436e82f",
+    "image": "5bdc48789259f9ba5436e82f.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [757, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [600, 81, 915, 917], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 459, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [64, 0, 81, 209], \"layer_index\": \"L3\"}, {\"bbox_2d\": [5, 251, 488, 749], \"layer_index\": \"L4\"}, {\"bbox_2d\": [799, 58, 1000, 188], \"layer_index\": \"L5\"}, {\"bbox_2d\": [757, 72, 812, 169], \"layer_index\": \"L6\"}, {\"bbox_2d\": [52, 65, 93, 139], \"layer_index\": \"L7\"}, {\"bbox_2d\": [251, 0, 415, 394], \"layer_index\": \"L8\"}, {\"bbox_2d\": [33, 541, 179, 931], \"layer_index\": \"L9\"}, {\"bbox_2d\": [484, 451, 575, 583], \"layer_index\": \"L10\"}, {\"bbox_2d\": [342, 434, 432, 555], \"layer_index\": \"L11\"}, {\"bbox_2d\": [489, 412, 573, 451], \"layer_index\": \"L12\"}, {\"bbox_2d\": [484, 576, 571, 581], \"layer_index\": \"L13\"}, {\"bbox_2d\": [484, 392, 571, 397], \"layer_index\": \"L14\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5952443195a7a863ddcdddaf",
+    "image": "5952443195a7a863ddcdddaf.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [359, 67, 638, 933], \"layer_index\": \"L1\"}, {\"bbox_2d\": [421, 406, 575, 679], \"layer_index\": \"L2\"}, {\"bbox_2d\": [486, 768, 512, 771], \"layer_index\": \"L3\"}, {\"bbox_2d\": [486, 270, 512, 273], \"layer_index\": \"L4\"}, {\"bbox_2d\": [404, 813, 591, 895], \"layer_index\": \"L5\"}, {\"bbox_2d\": [398, 717, 602, 746], \"layer_index\": \"L6\"}, {\"bbox_2d\": [457, 571, 579, 597], \"layer_index\": \"L7\"}, {\"bbox_2d\": [454, 479, 562, 556], \"layer_index\": \"L8\"}, {\"bbox_2d\": [368, 298, 638, 368], \"layer_index\": \"L9\"}, {\"bbox_2d\": [409, 178, 586, 244], \"layer_index\": \"L10\"}, {\"bbox_2d\": [380, 114, 618, 171], \"layer_index\": \"L11\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5947c3db95a7a863ddcddb10",
+    "image": "5947c3db95a7a863ddcddb10.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [118, 70, 882, 930], \"layer_index\": \"L2\"}, {\"bbox_2d\": [167, 5, 942, 972], \"layer_index\": \"L3\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58a4185295a7a863ddcc703f",
+    "image": "58a4185295a7a863ddcc703f.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [548, 95, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [94, 75, 152, 190], \"layer_index\": \"L2\"}, {\"bbox_2d\": [151, 190, 208, 305], \"layer_index\": \"L3\"}, {\"bbox_2d\": [736, 32, 780, 118], \"layer_index\": \"L4\"}, {\"bbox_2d\": [611, 183, 940, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [662, 472, 884, 473], \"layer_index\": \"L6\"}, {\"bbox_2d\": [660, 630, 882, 632], \"layer_index\": \"L7\"}, {\"bbox_2d\": [666, 272, 854, 438], \"layer_index\": \"L8\"}, {\"bbox_2d\": [848, 648, 885, 858], \"layer_index\": \"L9\"}, {\"bbox_2d\": [713, 562, 861, 868], \"layer_index\": \"L10\"}, {\"bbox_2d\": [684, 658, 705, 865], \"layer_index\": \"L11\"}, {\"bbox_2d\": [661, 707, 682, 867], \"layer_index\": \"L12\"}, {\"bbox_2d\": [665, 547, 889, 615], \"layer_index\": \"L13\"}, {\"bbox_2d\": [677, 487, 868, 550], \"layer_index\": \"L14\"}, {\"bbox_2d\": [858, 270, 882, 437], \"layer_index\": \"L15\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ea9a27a499b85dcc76f2ba9",
+    "image": "5ea9a27a499b85dcc76f2ba9.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [710, 164, 855, 463], \"layer_index\": \"L3\"}, {\"bbox_2d\": [209, 131, 504, 869], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "590afa7495a7a863ddcd6df1",
+    "image": "590afa7495a7a863ddcd6df1.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [315, 0, 997, 755], \"layer_index\": \"L0\"}, {\"bbox_2d\": [314, 0, 998, 749], \"layer_index\": \"L1\"}, {\"bbox_2d\": [21, 162, 290, 174], \"layer_index\": \"L2\"}, {\"bbox_2d\": [22, 204, 289, 216], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 605, 595, 999], \"layer_index\": \"L4\"}, {\"bbox_2d\": [0, 986, 596, 997], \"layer_index\": \"L5\"}, {\"bbox_2d\": [379, 312, 389, 325], \"layer_index\": \"L6\"}, {\"bbox_2d\": [380, 259, 390, 272], \"layer_index\": \"L7\"}, {\"bbox_2d\": [380, 208, 390, 221], \"layer_index\": \"L8\"}, {\"bbox_2d\": [379, 155, 389, 168], \"layer_index\": \"L9\"}, {\"bbox_2d\": [378, 103, 388, 115], \"layer_index\": \"L10\"}, {\"bbox_2d\": [735, 352, 809, 433], \"layer_index\": \"L11\"}, {\"bbox_2d\": [317, 0, 385, 79], \"layer_index\": \"L12\"}, {\"bbox_2d\": [840, 765, 960, 971], \"layer_index\": \"L13\"}, {\"bbox_2d\": [45, 628, 571, 958], \"layer_index\": \"L14\"}, {\"bbox_2d\": [28, 133, 312, 227], \"layer_index\": \"L15\"}, {\"bbox_2d\": [422, 84, 734, 345], \"layer_index\": \"L16\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59b7a4b51350e8329300f198",
+    "image": "59b7a4b51350e8329300f198.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 600, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [586, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [650, 533, 739, 534], \"layer_index\": \"L2\"}, {\"bbox_2d\": [807, 533, 897, 534], \"layer_index\": \"L3\"}, {\"bbox_2d\": [66, 71, 933, 929], \"layer_index\": \"L4\"}, {\"bbox_2d\": [59, 61, 941, 938], \"layer_index\": \"L5\"}, {\"bbox_2d\": [648, 387, 890, 506], \"layer_index\": \"L6\"}, {\"bbox_2d\": [749, 515, 795, 548], \"layer_index\": \"L7\"}, {\"bbox_2d\": [650, 567, 893, 687], \"layer_index\": \"L8\"}, {\"bbox_2d\": [659, 299, 877, 360], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c6c32e785ea3c16f9283c0d",
+    "image": "5c6c32e785ea3c16f9283c0d.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 10, 1000, 977], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 102, 445, 854], \"layer_index\": \"L1\"}, {\"bbox_2d\": [525, 809, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [331, 109, 667, 132], \"layer_index\": \"L3\"}, {\"bbox_2d\": [482, 142, 518, 144], \"layer_index\": \"L4\"}, {\"bbox_2d\": [144, 156, 854, 277], \"layer_index\": \"L5\"}, {\"bbox_2d\": [258, 751, 432, 837], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 305, 1000, 749], \"layer_index\": \"L7\"}, {\"bbox_2d\": [420, 890, 584, 906], \"layer_index\": \"L8\"}, {\"bbox_2d\": [467, 752, 859, 838], \"layer_index\": \"L9\"}, {\"bbox_2d\": [486, 872, 514, 881], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "588a0ec995a7a863ddcc4364",
+    "image": "588a0ec995a7a863ddcc4364.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [139, 144, 861, 856], \"layer_index\": \"L1\"}, {\"bbox_2d\": [373, 160, 626, 839], \"layer_index\": \"L2\"}, {\"bbox_2d\": [161, 360, 839, 639], \"layer_index\": \"L3\"}, {\"bbox_2d\": [407, 950, 595, 972], \"layer_index\": \"L4\"}, {\"bbox_2d\": [332, 888, 669, 930], \"layer_index\": \"L5\"}, {\"bbox_2d\": [440, 569, 565, 606], \"layer_index\": \"L6\"}, {\"bbox_2d\": [237, 448, 781, 562], \"layer_index\": \"L7\"}, {\"bbox_2d\": [320, 394, 678, 463], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ad5b18b4b568b8eeca4c462",
+    "image": "5ad5b18b4b568b8eeca4c462.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [500, 500, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [629, 604, 879, 884], \"layer_index\": \"L1\"}, {\"bbox_2d\": [235, 356, 264, 359], \"layer_index\": \"L2\"}, {\"bbox_2d\": [735, 758, 763, 762], \"layer_index\": \"L3\"}, {\"bbox_2d\": [620, 619, 871, 899], \"layer_index\": \"L4\"}, {\"bbox_2d\": [666, 813, 833, 832], \"layer_index\": \"L5\"}, {\"bbox_2d\": [147, 208, 350, 319], \"layer_index\": \"L6\"}, {\"bbox_2d\": [188, 160, 322, 185], \"layer_index\": \"L7\"}, {\"bbox_2d\": [647, 681, 849, 732], \"layer_index\": \"L8\"}, {\"bbox_2d\": [0, 497, 500, 1000], \"layer_index\": \"L9\"}, {\"bbox_2d\": [501, 0, 1000, 504], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c41e498048d064dbc90ebc5",
+    "image": "5c41e498048d064dbc90ebc5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 245, 1000, 693], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 656, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 1000, 288], \"layer_index\": \"L2\"}, {\"bbox_2d\": [216, 169, 782, 212], \"layer_index\": \"L3\"}, {\"bbox_2d\": [280, 717, 719, 760], \"layer_index\": \"L4\"}, {\"bbox_2d\": [292, 884, 707, 938], \"layer_index\": \"L5\"}, {\"bbox_2d\": [280, 907, 724, 916], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f562caba637ee11e36f4793",
+    "image": "5f562caba637ee11e36f4793.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 744], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 630, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [28, 697, 979, 963], \"layer_index\": \"L2\"}, {\"bbox_2d\": [471, 870, 529, 889], \"layer_index\": \"L3\"}, {\"bbox_2d\": [341, 900, 658, 923], \"layer_index\": \"L4\"}, {\"bbox_2d\": [178, 724, 821, 845], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58e368fa95a7a863ddcd06af",
+    "image": "58e368fa95a7a863ddcd06af.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [54, 140, 945, 857], \"layer_index\": \"L1\"}, {\"bbox_2d\": [474, 270, 526, 413], \"layer_index\": \"L2\"}, {\"bbox_2d\": [102, 419, 898, 556], \"layer_index\": \"L3\"}, {\"bbox_2d\": [40, 610, 958, 721], \"layer_index\": \"L4\"}, {\"bbox_2d\": [54, 244, 184, 756], \"layer_index\": \"L5\"}, {\"bbox_2d\": [816, 244, 946, 752], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5cc043b80d983d430314640d",
+    "image": "5cc043b80d983d430314640d.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 354, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [184, 821, 226, 844], \"layer_index\": \"L2\"}, {\"bbox_2d\": [113, 326, 224, 389], \"layer_index\": \"L3\"}, {\"bbox_2d\": [172, 82, 839, 202], \"layer_index\": \"L4\"}, {\"bbox_2d\": [0, 180, 1000, 313], \"layer_index\": \"L5\"}, {\"bbox_2d\": [26, 376, 559, 496], \"layer_index\": \"L6\"}, {\"bbox_2d\": [57, 851, 352, 883], \"layer_index\": \"L7\"}, {\"bbox_2d\": [248, 297, 563, 406], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5a5cc5498c32ec6f8b273add",
+    "image": "5a5cc5498c32ec6f8b273add.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [508, 0, 986, 520], \"layer_index\": \"L1\"}, {\"bbox_2d\": [649, 121, 986, 594], \"layer_index\": \"L2\"}, {\"bbox_2d\": [649, 121, 845, 396], \"layer_index\": \"L3\"}, {\"bbox_2d\": [508, 490, 981, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [704, 557, 983, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [702, 554, 785, 923], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L7\"}, {\"bbox_2d\": [93, 238, 420, 309], \"layer_index\": \"L8\"}, {\"bbox_2d\": [72, 369, 444, 493], \"layer_index\": \"L9\"}, {\"bbox_2d\": [79, 490, 439, 621], \"layer_index\": \"L10\"}, {\"bbox_2d\": [55, 624, 451, 765], \"layer_index\": \"L11\"}, {\"bbox_2d\": [212, 305, 301, 369], \"layer_index\": \"L12\"}, {\"bbox_2d\": [375, 819, 458, 930], \"layer_index\": \"L13\"}, {\"bbox_2d\": [57, 64, 158, 198], \"layer_index\": \"L14\"}, {\"bbox_2d\": [401, 57, 456, 131], \"layer_index\": \"L15\"}, {\"bbox_2d\": [57, 842, 112, 916], \"layer_index\": \"L16\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e4123409fea0cc3748f399a",
+    "image": "5e4123409fea0cc3748f399a.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [71, 0, 234, 359], \"layer_index\": \"L1\"}, {\"bbox_2d\": [100, 67, 206, 198], \"layer_index\": \"L2\"}, {\"bbox_2d\": [416, 74, 980, 278], \"layer_index\": \"L3\"}, {\"bbox_2d\": [545, 245, 985, 449], \"layer_index\": \"L4\"}, {\"bbox_2d\": [99, 223, 231, 283], \"layer_index\": \"L5\"}, {\"bbox_2d\": [101, 283, 211, 308], \"layer_index\": \"L6\"}, {\"bbox_2d\": [720, 439, 976, 557], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5d08ec5d8cba87f943dddb7b",
+    "image": "5d08ec5d8cba87f943dddb7b.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 16, 1000, 898], \"layer_index\": \"L0\"}, {\"bbox_2d\": [3, 23, 736, 690], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 1000, 374], \"layer_index\": \"L2\"}, {\"bbox_2d\": [831, 379, 1000, 653], \"layer_index\": \"L3\"}, {\"bbox_2d\": [78, 126, 865, 188], \"layer_index\": \"L4\"}, {\"bbox_2d\": [78, 236, 924, 297], \"layer_index\": \"L5\"}, {\"bbox_2d\": [418, 394, 929, 461], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 880, 1000, 1000], \"layer_index\": \"L7\"}, {\"bbox_2d\": [109, 126, 1000, 351], \"layer_index\": \"L8\"}, {\"bbox_2d\": [448, 410, 897, 441], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e15f91c9fea0cc374ee09db",
+    "image": "5e15f91c9fea0cc374ee09db.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [588, 456, 971, 595], \"layer_index\": \"L1\"}, {\"bbox_2d\": [689, 257, 819, 320], \"layer_index\": \"L2\"}, {\"bbox_2d\": [588, 345, 953, 469], \"layer_index\": \"L3\"}, {\"bbox_2d\": [597, 285, 676, 288], \"layer_index\": \"L4\"}, {\"bbox_2d\": [717, 0, 1000, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [827, 285, 907, 288], \"layer_index\": \"L6\"}, {\"bbox_2d\": [597, 578, 906, 595], \"layer_index\": \"L7\"}, {\"bbox_2d\": [594, 646, 908, 726], \"layer_index\": \"L8\"}, {\"bbox_2d\": [642, 799, 854, 813], \"layer_index\": \"L9\"}, {\"bbox_2d\": [672, 155, 721, 204], \"layer_index\": \"L10\"}, {\"bbox_2d\": [737, 164, 859, 187], \"layer_index\": \"L11\"}, {\"bbox_2d\": [755, 190, 821, 201], \"layer_index\": \"L12\"}, {\"bbox_2d\": [701, 821, 818, 835], \"layer_index\": \"L13\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5be9439b41fdeab19f0c0b14",
+    "image": "5be9439b41fdeab19f0c0b14.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [536, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [232, 71, 1000, 939], \"layer_index\": \"L1\"}, {\"bbox_2d\": [887, 871, 997, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [104, 325, 577, 657], \"layer_index\": \"L3\"}, {\"bbox_2d\": [104, 68, 113, 221], \"layer_index\": \"L4\"}, {\"bbox_2d\": [917, 907, 973, 968], \"layer_index\": \"L5\"}, {\"bbox_2d\": [104, 739, 113, 893], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 332, 15, 636], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59b27f2c1350e8329300dacc",
+    "image": "59b27f2c1350e8329300dacc.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [456, 132, 956, 882], \"layer_index\": \"L0\"}, {\"bbox_2d\": [481, 281, 1000, 812], \"layer_index\": \"L1\"}, {\"bbox_2d\": [468, 156, 486, 184], \"layer_index\": \"L2\"}, {\"bbox_2d\": [493, 160, 602, 181], \"layer_index\": \"L3\"}, {\"bbox_2d\": [49, 635, 306, 701], \"layer_index\": \"L4\"}, {\"bbox_2d\": [49, 486, 463, 587], \"layer_index\": \"L5\"}, {\"bbox_2d\": [46, 354, 410, 476], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f9913dea637ee11e30c9f57",
+    "image": "5f9913dea637ee11e30c9f57.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [190, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 415, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 303, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 0, 368, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [101, 124, 544, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [107, 203, 383, 657], \"layer_index\": \"L5\"}, {\"bbox_2d\": [137, 498, 394, 790], \"layer_index\": \"L6\"}, {\"bbox_2d\": [206, 168, 281, 270], \"layer_index\": \"L7\"}, {\"bbox_2d\": [153, 133, 195, 267], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59b27f571350e8329300daf2",
+    "image": "59b27f571350e8329300daf2.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [500, 66, 999, 942], \"layer_index\": \"L1\"}, {\"bbox_2d\": [3, 30, 978, 984], \"layer_index\": \"L2\"}, {\"bbox_2d\": [96, 42, 951, 976], \"layer_index\": \"L3\"}, {\"bbox_2d\": [73, 816, 239, 820], \"layer_index\": \"L4\"}, {\"bbox_2d\": [540, 190, 697, 660], \"layer_index\": \"L5\"}, {\"bbox_2d\": [71, 878, 401, 944], \"layer_index\": \"L6\"}, {\"bbox_2d\": [71, 710, 480, 778], \"layer_index\": \"L7\"}, {\"bbox_2d\": [561, 512, 675, 578], \"layer_index\": \"L8\"}, {\"bbox_2d\": [569, 388, 676, 488], \"layer_index\": \"L9\"}, {\"bbox_2d\": [571, 272, 677, 372], \"layer_index\": \"L10\"}, {\"bbox_2d\": [77, 396, 477, 558], \"layer_index\": \"L11\"}, {\"bbox_2d\": [73, 52, 321, 372], \"layer_index\": \"L12\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c5af675048d064dbc195856",
+    "image": "5c5af675048d064dbc195856.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 284, 233, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [161, 273, 839, 726], \"layer_index\": \"L3\"}, {\"bbox_2d\": [61, 34, 938, 965], \"layer_index\": \"L4\"}, {\"bbox_2d\": [432, 232, 772, 257], \"layer_index\": \"L5\"}, {\"bbox_2d\": [353, 36, 357, 285], \"layer_index\": \"L6\"}, {\"bbox_2d\": [285, 782, 495, 792], \"layer_index\": \"L7\"}, {\"bbox_2d\": [284, 811, 621, 826], \"layer_index\": \"L8\"}, {\"bbox_2d\": [279, 682, 723, 692], \"layer_index\": \"L9\"}, {\"bbox_2d\": [759, 166, 935, 169], \"layer_index\": \"L10\"}, {\"bbox_2d\": [179, 284, 821, 649], \"layer_index\": \"L11\"}, {\"bbox_2d\": [275, 879, 280, 964], \"layer_index\": \"L12\"}, {\"bbox_2d\": [587, 844, 937, 847], \"layer_index\": \"L13\"}, {\"bbox_2d\": [509, 394, 936, 396], \"layer_index\": \"L14\"}, {\"bbox_2d\": [158, 129, 183, 210], \"layer_index\": \"L15\"}, {\"bbox_2d\": [585, 876, 729, 890], \"layer_index\": \"L16\"}, {\"bbox_2d\": [374, 90, 797, 430], \"layer_index\": \"L17\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592d204a95a7a863ddcd9e08",
+    "image": "592d204a95a7a863ddcd9e08.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 998], \"layer_index\": \"L1\"}, {\"bbox_2d\": [175, 137, 825, 863], \"layer_index\": \"L2\"}, {\"bbox_2d\": [478, 685, 522, 771], \"layer_index\": \"L3\"}, {\"bbox_2d\": [472, 228, 526, 330], \"layer_index\": \"L4\"}, {\"bbox_2d\": [256, 382, 752, 626], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5bd1eb3978e1194aa6c1962c",
+    "image": "5bd1eb3978e1194aa6c1962c.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 124, 582, 869], \"layer_index\": \"L0\"}, {\"bbox_2d\": [189, 74, 733, 919], \"layer_index\": \"L1\"}, {\"bbox_2d\": [587, 124, 998, 869], \"layer_index\": \"L2\"}, {\"bbox_2d\": [434, 174, 998, 819], \"layer_index\": \"L3\"}, {\"bbox_2d\": [353, 50, 458, 510], \"layer_index\": \"L4\"}, {\"bbox_2d\": [38, 708, 81, 946], \"layer_index\": \"L5\"}, {\"bbox_2d\": [174, 510, 208, 520], \"layer_index\": \"L6\"}, {\"bbox_2d\": [76, 550, 303, 617], \"layer_index\": \"L7\"}, {\"bbox_2d\": [57, 383, 317, 483], \"layer_index\": \"L8\"}, {\"bbox_2d\": [396, 594, 411, 812], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5d94a7ffabc8ea6d1c69f55b",
+    "image": "5d94a7ffabc8ea6d1c69f55b.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [311, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [98, 140, 902, 857], \"layer_index\": \"L2\"}, {\"bbox_2d\": [283, 244, 717, 756], \"layer_index\": \"L3\"}, {\"bbox_2d\": [451, 200, 549, 340], \"layer_index\": \"L4\"}, {\"bbox_2d\": [346, 409, 662, 619], \"layer_index\": \"L5\"}, {\"bbox_2d\": [408, 919, 613, 944], \"layer_index\": \"L6\"}, {\"bbox_2d\": [480, 547, 519, 550], \"layer_index\": \"L7\"}, {\"bbox_2d\": [480, 479, 519, 481], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58b3e77895a7a863ddcc971d",
+    "image": "58b3e77895a7a863ddcc971d.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [555, 80, 771, 482], \"layer_index\": \"L0\"}, {\"bbox_2d\": [291, 59, 502, 471], \"layer_index\": \"L1\"}, {\"bbox_2d\": [22, 61, 238, 463], \"layer_index\": \"L2\"}, {\"bbox_2d\": [23, 524, 239, 927], \"layer_index\": \"L3\"}, {\"bbox_2d\": [293, 525, 509, 928], \"layer_index\": \"L4\"}, {\"bbox_2d\": [597, 849, 956, 941], \"layer_index\": \"L5\"}, {\"bbox_2d\": [59, 654, 302, 826], \"layer_index\": \"L6\"}, {\"bbox_2d\": [348, 228, 512, 326], \"layer_index\": \"L7\"}, {\"bbox_2d\": [63, 199, 250, 347], \"layer_index\": \"L8\"}, {\"bbox_2d\": [592, 191, 1000, 379], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ad8a5434b568b8eecdaecd3",
+    "image": "5ad8a5434b568b8eecdaecd3.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 20, 1000, 993], \"layer_index\": \"L1\"}, {\"bbox_2d\": [279, 81, 726, 708], \"layer_index\": \"L2\"}, {\"bbox_2d\": [279, 50, 726, 678], \"layer_index\": \"L3\"}, {\"bbox_2d\": [301, 67, 692, 668], \"layer_index\": \"L4\"}, {\"bbox_2d\": [222, 557, 776, 805], \"layer_index\": \"L5\"}, {\"bbox_2d\": [329, 591, 709, 728], \"layer_index\": \"L6\"}, {\"bbox_2d\": [158, 805, 840, 926], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ac77edd4b568b8eec2be292",
+    "image": "5ac77edd4b568b8eec2be292.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [64, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 462, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [978, 202, 1000, 798], \"layer_index\": \"L2\"}, {\"bbox_2d\": [77, 618, 104, 652], \"layer_index\": \"L3\"}, {\"bbox_2d\": [370, 618, 396, 652], \"layer_index\": \"L4\"}, {\"bbox_2d\": [69, 173, 400, 178], \"layer_index\": \"L5\"}, {\"bbox_2d\": [69, 504, 400, 509], \"layer_index\": \"L6\"}, {\"bbox_2d\": [50, 189, 410, 478], \"layer_index\": \"L7\"}, {\"bbox_2d\": [62, 579, 408, 809], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c41ec4e048d064dbcaa5588",
+    "image": "5c41ec4e048d064dbcaa5588.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 562, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 562], \"layer_index\": \"L1\"}, {\"bbox_2d\": [159, 107, 841, 893], \"layer_index\": \"L2\"}, {\"bbox_2d\": [222, 142, 778, 857], \"layer_index\": \"L3\"}, {\"bbox_2d\": [294, 206, 721, 221], \"layer_index\": \"L4\"}, {\"bbox_2d\": [269, 721, 739, 790], \"layer_index\": \"L5\"}, {\"bbox_2d\": [394, 277, 606, 396], \"layer_index\": \"L6\"}, {\"bbox_2d\": [380, 463, 639, 481], \"layer_index\": \"L7\"}, {\"bbox_2d\": [286, 578, 739, 596], \"layer_index\": \"L8\"}, {\"bbox_2d\": [220, 494, 794, 571], \"layer_index\": \"L9\"}, {\"bbox_2d\": [591, 471, 626, 474], \"layer_index\": \"L10\"}, {\"bbox_2d\": [502, 657, 506, 677], \"layer_index\": \"L11\"}, {\"bbox_2d\": [379, 471, 414, 474], \"layer_index\": \"L12\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5d108b278cba87f9438a9279",
+    "image": "5d108b278cba87f9438a9279.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [664, 811, 951, 891], \"layer_index\": \"L1\"}, {\"bbox_2d\": [63, 65, 267, 231], \"layer_index\": \"L2\"}, {\"bbox_2d\": [672, 231, 950, 362], \"layer_index\": \"L3\"}, {\"bbox_2d\": [205, 523, 265, 632], \"layer_index\": \"L4\"}, {\"bbox_2d\": [705, 840, 912, 871], \"layer_index\": \"L5\"}, {\"bbox_2d\": [82, 452, 190, 935], \"layer_index\": \"L6\"}, {\"bbox_2d\": [207, 678, 367, 857], \"layer_index\": \"L7\"}, {\"bbox_2d\": [678, 84, 941, 124], \"layer_index\": \"L8\"}, {\"bbox_2d\": [51, 525, 82, 633], \"layer_index\": \"L9\"}, {\"bbox_2d\": [194, 646, 338, 662], \"layer_index\": \"L10\"}, {\"bbox_2d\": [198, 879, 339, 895], \"layer_index\": \"L11\"}, {\"bbox_2d\": [721, 518, 894, 536], \"layer_index\": \"L12\"}, {\"bbox_2d\": [723, 197, 891, 216], \"layer_index\": \"L13\"}, {\"bbox_2d\": [673, 128, 943, 170], \"layer_index\": \"L14\"}, {\"bbox_2d\": [676, 362, 953, 492], \"layer_index\": \"L15\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5a1847bfd8141396fe99b2db",
+    "image": "5a1847bfd8141396fe99b2db.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [296, 718, 501, 774], \"layer_index\": \"L2\"}, {\"bbox_2d\": [728, 599, 934, 655], \"layer_index\": \"L3\"}, {\"bbox_2d\": [636, 477, 889, 902], \"layer_index\": \"L4\"}, {\"bbox_2d\": [0, 76, 46, 386], \"layer_index\": \"L5\"}, {\"bbox_2d\": [815, 678, 934, 680], \"layer_index\": \"L6\"}, {\"bbox_2d\": [329, 760, 568, 763], \"layer_index\": \"L7\"}, {\"bbox_2d\": [601, 694, 871, 773], \"layer_index\": \"L8\"}, {\"bbox_2d\": [296, 614, 826, 693], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f896c3ba637ee11e3a0266e",
+    "image": "5f896c3ba637ee11e3a0266e.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 149, 276, 848], \"layer_index\": \"L0\"}, {\"bbox_2d\": [580, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [402, 149, 1000, 848], \"layer_index\": \"L2\"}, {\"bbox_2d\": [196, 381, 278, 394], \"layer_index\": \"L3\"}, {\"bbox_2d\": [196, 441, 652, 695], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "59b143111350e8329300c339",
+    "image": "59b143111350e8329300c339.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [270, 799, 730, 852], \"layer_index\": \"L2\"}, {\"bbox_2d\": [107, 497, 298, 550], \"layer_index\": \"L3\"}, {\"bbox_2d\": [377, 299, 632, 386], \"layer_index\": \"L4\"}, {\"bbox_2d\": [284, 154, 721, 305], \"layer_index\": \"L5\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5931472895a7a863ddcdcfc7",
+    "image": "5931472895a7a863ddcdcfc7.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [16, 14, 981, 981], \"layer_index\": \"L2\"}, {\"bbox_2d\": [363, 449, 663, 831], \"layer_index\": \"L3\"}, {\"bbox_2d\": [608, 300, 772, 469], \"layer_index\": \"L4\"}, {\"bbox_2d\": [221, 315, 389, 456], \"layer_index\": \"L5\"}, {\"bbox_2d\": [341, 281, 656, 481], \"layer_index\": \"L6\"}, {\"bbox_2d\": [626, 486, 783, 528], \"layer_index\": \"L7\"}, {\"bbox_2d\": [260, 486, 382, 528], \"layer_index\": \"L8\"}, {\"bbox_2d\": [385, 188, 614, 265], \"layer_index\": \"L9\"}, {\"bbox_2d\": [247, 164, 756, 388], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e68bb5eb04a3d1f1968fb9d",
+    "image": "5e68bb5eb04a3d1f1968fb9d.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [500, 0, 999, 999], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 303, 80, 697], \"layer_index\": \"L2\"}, {\"bbox_2d\": [500, 303, 819, 427], \"layer_index\": \"L3\"}, {\"bbox_2d\": [500, 437, 819, 561], \"layer_index\": \"L4\"}, {\"bbox_2d\": [500, 573, 819, 697], \"layer_index\": \"L5\"}, {\"bbox_2d\": [27, 331, 54, 627], \"layer_index\": \"L6\"}, {\"bbox_2d\": [540, 303, 807, 697], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f50e53ca637ee11e3d7629b",
+    "image": "5f50e53ca637ee11e3d7629b.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 703, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 177, 431], \"layer_index\": \"L1\"}, {\"bbox_2d\": [255, 273, 653, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [750, 134, 948, 278], \"layer_index\": \"L3\"}, {\"bbox_2d\": [59, 222, 342, 292], \"layer_index\": \"L4\"}, {\"bbox_2d\": [54, 301, 618, 574], \"layer_index\": \"L5\"}, {\"bbox_2d\": [790, 560, 807, 880], \"layer_index\": \"L6\"}, {\"bbox_2d\": [745, 412, 788, 889], \"layer_index\": \"L7\"}, {\"bbox_2d\": [56, 847, 332, 880], \"layer_index\": \"L8\"}, {\"bbox_2d\": [877, 523, 948, 727], \"layer_index\": \"L9\"}, {\"bbox_2d\": [880, 574, 953, 611], \"layer_index\": \"L10\"}, {\"bbox_2d\": [910, 759, 951, 796], \"layer_index\": \"L11\"}, {\"bbox_2d\": [891, 810, 950, 903], \"layer_index\": \"L12\"}, {\"bbox_2d\": [873, 389, 953, 426], \"layer_index\": \"L13\"}, {\"bbox_2d\": [913, 431, 967, 509], \"layer_index\": \"L14\"}, {\"bbox_2d\": [352, 870, 644, 875], \"layer_index\": \"L15\"}, {\"bbox_2d\": [882, 616, 958, 708], \"layer_index\": \"L16\"}, {\"bbox_2d\": [578, 79, 675, 338], \"layer_index\": \"L17\"}, {\"bbox_2d\": [606, 255, 677, 444], \"layer_index\": \"L18\"}, {\"bbox_2d\": [599, 639, 658, 796], \"layer_index\": \"L19\"}, {\"bbox_2d\": [267, 97, 285, 144], \"layer_index\": \"L20\"}, {\"bbox_2d\": [54, 653, 87, 741], \"layer_index\": \"L21\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5eb9ab13499b85dcc7125bc2",
+    "image": "5eb9ab13499b85dcc7125bc2.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [194, 417, 806, 823], \"layer_index\": \"L1\"}, {\"bbox_2d\": [185, 94, 877, 309], \"layer_index\": \"L2\"}, {\"bbox_2d\": [336, 330, 662, 378], \"layer_index\": \"L3\"}, {\"bbox_2d\": [336, 889, 681, 920], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5930171b95a7a863ddcdc2b5",
+    "image": "5930171b95a7a863ddcdc2b5.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [502, 836, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 690, 843, 964], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 948, 873, 1000], \"layer_index\": \"L4\"}, {\"bbox_2d\": [0, 0, 347, 185], \"layer_index\": \"L5\"}, {\"bbox_2d\": [181, 43, 1000, 277], \"layer_index\": \"L6\"}, {\"bbox_2d\": [214, 0, 1000, 204], \"layer_index\": \"L7\"}, {\"bbox_2d\": [43, 348, 959, 505], \"layer_index\": \"L8\"}, {\"bbox_2d\": [596, 553, 961, 632], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5952568295a7a863ddcde348",
+    "image": "5952568295a7a863ddcde348.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [396, 0, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [802, 740, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [21, 448, 156, 590], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 0, 397, 40], \"layer_index\": \"L4\"}, {\"bbox_2d\": [811, 780, 996, 950], \"layer_index\": \"L5\"}, {\"bbox_2d\": [24, 670, 370, 725], \"layer_index\": \"L6\"}, {\"bbox_2d\": [28, 265, 464, 602], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5fc670c6a637ee11e3ec990c",
+    "image": "5fc670c6a637ee11e3ec990c.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [431, 659, 568, 663], \"layer_index\": \"L1\"}, {\"bbox_2d\": [730, 659, 862, 663], \"layer_index\": \"L2\"}, {\"bbox_2d\": [481, 102, 779, 222], \"layer_index\": \"L3\"}, {\"bbox_2d\": [589, 639, 719, 683], \"layer_index\": \"L4\"}, {\"bbox_2d\": [589, 435, 806, 535], \"layer_index\": \"L5\"}, {\"bbox_2d\": [417, 285, 878, 567], \"layer_index\": \"L6\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592e79d595a7a863ddcda680",
+    "image": "592e79d595a7a863ddcda680.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 438, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [988, 149, 1000, 848], \"layer_index\": \"L2\"}, {\"bbox_2d\": [71, 778, 91, 813], \"layer_index\": \"L3\"}, {\"bbox_2d\": [354, 778, 373, 813], \"layer_index\": \"L4\"}, {\"bbox_2d\": [89, 695, 357, 863], \"layer_index\": \"L5\"}, {\"bbox_2d\": [41, 89, 382, 606], \"layer_index\": \"L6\"}, {\"bbox_2d\": [73, 556, 380, 727], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c459ff3048d064dbcb21a79",
+    "image": "5c459ff3048d064dbcb21a79.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [62, 379, 911, 884], \"layer_index\": \"L1\"}, {\"bbox_2d\": [122, 224, 499, 459], \"layer_index\": \"L2\"}, {\"bbox_2d\": [144, 64, 875, 179], \"layer_index\": \"L3\"}, {\"bbox_2d\": [596, 194, 876, 276], \"layer_index\": \"L4\"}, {\"bbox_2d\": [594, 359, 880, 432], \"layer_index\": \"L5\"}, {\"bbox_2d\": [139, 853, 425, 926], \"layer_index\": \"L6\"}, {\"bbox_2d\": [552, 598, 954, 833], \"layer_index\": \"L7\"}, {\"bbox_2d\": [544, 834, 945, 952], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5f5f52a8a637ee11e363282b",
+    "image": "5f5f52a8a637ee11e363282b.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 500, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [359, 236, 641, 501], \"layer_index\": \"L1\"}, {\"bbox_2d\": [64, 236, 345, 501], \"layer_index\": \"L2\"}, {\"bbox_2d\": [654, 236, 936, 501], \"layer_index\": \"L3\"}, {\"bbox_2d\": [64, 587, 345, 852], \"layer_index\": \"L4\"}, {\"bbox_2d\": [359, 587, 641, 852], \"layer_index\": \"L5\"}, {\"bbox_2d\": [654, 587, 936, 852], \"layer_index\": \"L6\"}, {\"bbox_2d\": [64, 500, 345, 566], \"layer_index\": \"L7\"}, {\"bbox_2d\": [359, 500, 641, 566], \"layer_index\": \"L8\"}, {\"bbox_2d\": [654, 500, 936, 566], \"layer_index\": \"L9\"}, {\"bbox_2d\": [654, 852, 936, 918], \"layer_index\": \"L10\"}, {\"bbox_2d\": [359, 852, 641, 918], \"layer_index\": \"L11\"}, {\"bbox_2d\": [64, 852, 345, 918], \"layer_index\": \"L12\"}, {\"bbox_2d\": [445, 880, 647, 892], \"layer_index\": \"L13\"}, {\"bbox_2d\": [364, 878, 430, 894], \"layer_index\": \"L14\"}, {\"bbox_2d\": [737, 520, 907, 550], \"layer_index\": \"L15\"}, {\"bbox_2d\": [662, 876, 729, 892], \"layer_index\": \"L16\"}, {\"bbox_2d\": [740, 870, 919, 900], \"layer_index\": \"L17\"}, {\"bbox_2d\": [662, 526, 728, 542], \"layer_index\": \"L18\"}, {\"bbox_2d\": [445, 520, 644, 549], \"layer_index\": \"L19\"}, {\"bbox_2d\": [369, 525, 427, 541], \"layer_index\": \"L20\"}, {\"bbox_2d\": [142, 528, 352, 540], \"layer_index\": \"L21\"}, {\"bbox_2d\": [73, 526, 130, 542], \"layer_index\": \"L22\"}, {\"bbox_2d\": [97, 113, 904, 173], \"layer_index\": \"L23\"}, {\"bbox_2d\": [70, 877, 133, 893], \"layer_index\": \"L24\"}, {\"bbox_2d\": [409, 82, 591, 102], \"layer_index\": \"L25\"}, {\"bbox_2d\": [143, 870, 308, 900], \"layer_index\": \"L26\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592d6d9d95a7a863ddcda2b2",
+    "image": "592d6d9d95a7a863ddcda2b2.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 1, 1000, 1000], \"layer_index\": \"L1\"}, {\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 650, 1000, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [155, 321, 914, 541], \"layer_index\": \"L4\"}, {\"bbox_2d\": [591, 578, 922, 605], \"layer_index\": \"L5\"}, {\"bbox_2d\": [761, 658, 900, 675], \"layer_index\": \"L6\"}, {\"bbox_2d\": [627, 721, 914, 803], \"layer_index\": \"L7\"}, {\"bbox_2d\": [327, 894, 911, 944], \"layer_index\": \"L8\"}, {\"bbox_2d\": [424, 797, 500, 851], \"layer_index\": \"L9\"}, {\"bbox_2d\": [379, 767, 426, 800], \"layer_index\": \"L10\"}, {\"bbox_2d\": [188, 844, 275, 935], \"layer_index\": \"L11\"}]"
+      }
+    ]
+  },
+  {
+    "id": "590af6cd95a7a863ddcd6aca",
+    "image": "590af6cd95a7a863ddcd6aca.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [476, 82, 948, 922], \"layer_index\": \"L0\"}, {\"bbox_2d\": [507, 250, 1000, 842], \"layer_index\": \"L1\"}, {\"bbox_2d\": [494, 114, 511, 144], \"layer_index\": \"L2\"}, {\"bbox_2d\": [519, 119, 621, 144], \"layer_index\": \"L3\"}, {\"bbox_2d\": [76, 431, 397, 574], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5a1845d3d8141396fe99b221",
+    "image": "5a1845d3d8141396fe99b221.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 1, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [69, 320, 358, 700], \"layer_index\": \"L1\"}, {\"bbox_2d\": [312, 320, 602, 700], \"layer_index\": \"L2\"}, {\"bbox_2d\": [69, 320, 358, 700], \"layer_index\": \"L3\"}, {\"bbox_2d\": [310, 320, 600, 700], \"layer_index\": \"L4\"}, {\"bbox_2d\": [191, 320, 481, 700], \"layer_index\": \"L5\"}, {\"bbox_2d\": [189, 320, 479, 700], \"layer_index\": \"L6\"}, {\"bbox_2d\": [309, 613, 361, 618], \"layer_index\": \"L7\"}, {\"bbox_2d\": [230, 539, 441, 571], \"layer_index\": \"L8\"}, {\"bbox_2d\": [118, 397, 551, 519], \"layer_index\": \"L9\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e8c77134b3890eb07569bcc",
+    "image": "5e8c77134b3890eb07569bcc.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [826, 411, 1000, 881], \"layer_index\": \"L1\"}, {\"bbox_2d\": [182, 0, 590, 674], \"layer_index\": \"L2\"}, {\"bbox_2d\": [82, 701, 435, 1000], \"layer_index\": \"L3\"}, {\"bbox_2d\": [0, 0, 482, 627], \"layer_index\": \"L4\"}, {\"bbox_2d\": [442, 809, 885, 1000], \"layer_index\": \"L5\"}, {\"bbox_2d\": [192, 0, 363, 194], \"layer_index\": \"L6\"}, {\"bbox_2d\": [0, 384, 112, 664], \"layer_index\": \"L7\"}, {\"bbox_2d\": [595, 600, 839, 1000], \"layer_index\": \"L8\"}, {\"bbox_2d\": [768, 775, 915, 1000], \"layer_index\": \"L9\"}, {\"bbox_2d\": [111, 51, 218, 325], \"layer_index\": \"L10\"}, {\"bbox_2d\": [878, 49, 988, 334], \"layer_index\": \"L11\"}, {\"bbox_2d\": [121, 229, 569, 704], \"layer_index\": \"L12\"}, {\"bbox_2d\": [125, 228, 573, 702], \"layer_index\": \"L13\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5bf820c38caf671e1cf3f397",
+    "image": "5bf820c38caf671e1cf3f397.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 442, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [233, 0, 997, 748], \"layer_index\": \"L1\"}, {\"bbox_2d\": [83, 89, 161, 145], \"layer_index\": \"L2\"}, {\"bbox_2d\": [83, 280, 161, 335], \"layer_index\": \"L3\"}, {\"bbox_2d\": [83, 472, 161, 528], \"layer_index\": \"L4\"}, {\"bbox_2d\": [83, 855, 161, 911], \"layer_index\": \"L5\"}, {\"bbox_2d\": [83, 663, 161, 718], \"layer_index\": \"L6\"}, {\"bbox_2d\": [117, 563, 125, 569], \"layer_index\": \"L7\"}, {\"bbox_2d\": [117, 593, 125, 599], \"layer_index\": \"L8\"}, {\"bbox_2d\": [117, 623, 125, 629], \"layer_index\": \"L9\"}, {\"bbox_2d\": [114, 790, 303, 823], \"layer_index\": \"L10\"}, {\"bbox_2d\": [500, 808, 581, 817], \"layer_index\": \"L11\"}, {\"bbox_2d\": [117, 300, 544, 502], \"layer_index\": \"L12\"}, {\"bbox_2d\": [731, 806, 850, 817], \"layer_index\": \"L13\"}, {\"bbox_2d\": [731, 843, 917, 903], \"layer_index\": \"L14\"}, {\"bbox_2d\": [114, 845, 358, 867], \"layer_index\": \"L15\"}, {\"bbox_2d\": [500, 843, 719, 923], \"layer_index\": \"L16\"}, {\"bbox_2d\": [114, 256, 381, 276], \"layer_index\": \"L17\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58898fd295a7a863ddcc3292",
+    "image": "58898fd295a7a863ddcc3292.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [587, 208, 952, 782], \"layer_index\": \"L1\"}, {\"bbox_2d\": [43, 211, 589, 785], \"layer_index\": \"L2\"}, {\"bbox_2d\": [609, 238, 933, 755], \"layer_index\": \"L3\"}, {\"bbox_2d\": [64, 238, 568, 758], \"layer_index\": \"L4\"}, {\"bbox_2d\": [625, 638, 914, 641], \"layer_index\": \"L5\"}, {\"bbox_2d\": [625, 393, 914, 396], \"layer_index\": \"L6\"}, {\"bbox_2d\": [661, 292, 663, 356], \"layer_index\": \"L7\"}, {\"bbox_2d\": [305, 664, 537, 668], \"layer_index\": \"L8\"}, {\"bbox_2d\": [623, 671, 945, 708], \"layer_index\": \"L9\"}, {\"bbox_2d\": [623, 567, 931, 604], \"layer_index\": \"L10\"}, {\"bbox_2d\": [623, 413, 981, 483], \"layer_index\": \"L11\"}, {\"bbox_2d\": [680, 279, 952, 366], \"layer_index\": \"L12\"}, {\"bbox_2d\": [623, 289, 656, 372], \"layer_index\": \"L13\"}, {\"bbox_2d\": [305, 621, 554, 654], \"layer_index\": \"L14\"}, {\"bbox_2d\": [308, 581, 551, 644], \"layer_index\": \"L15\"}, {\"bbox_2d\": [93, 547, 296, 688], \"layer_index\": \"L16\"}, {\"bbox_2d\": [93, 426, 609, 564], \"layer_index\": \"L17\"}, {\"bbox_2d\": [95, 399, 580, 430], \"layer_index\": \"L18\"}, {\"bbox_2d\": [253, 275, 379, 383], \"layer_index\": \"L19\"}, {\"bbox_2d\": [625, 480, 969, 550], \"layer_index\": \"L20\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5c17b75f133a78539271adfe",
+    "image": "5c17b75f133a78539271adfe.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [732, 336, 921, 425], \"layer_index\": \"L1\"}, {\"bbox_2d\": [40, 247, 52, 752], \"layer_index\": \"L2\"}, {\"bbox_2d\": [85, 0, 679, 927], \"layer_index\": \"L3\"}, {\"bbox_2d\": [943, 0, 1000, 218], \"layer_index\": \"L4\"}, {\"bbox_2d\": [719, 575, 1000, 920], \"layer_index\": \"L5\"}, {\"bbox_2d\": [42, 0, 205, 199], \"layer_index\": \"L6\"}, {\"bbox_2d\": [552, 177, 917, 296], \"layer_index\": \"L7\"}, {\"bbox_2d\": [627, 739, 790, 1000], \"layer_index\": \"L8\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5ca6178f23c829c821fe1911",
+    "image": "5ca6178f23c829c821fe1911.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [256, 276, 489, 335], \"layer_index\": \"L1\"}, {\"bbox_2d\": [428, 897, 572, 901], \"layer_index\": \"L2\"}, {\"bbox_2d\": [395, 856, 607, 893], \"layer_index\": \"L3\"}, {\"bbox_2d\": [245, 290, 503, 327], \"layer_index\": \"L4\"}, {\"bbox_2d\": [156, 300, 847, 644], \"layer_index\": \"L5\"}, {\"bbox_2d\": [127, 292, 819, 636], \"layer_index\": \"L6\"}, {\"bbox_2d\": [444, 632, 700, 780], \"layer_index\": \"L7\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58b56c3f95a7a863ddcca6d6",
+    "image": "58b56c3f95a7a863ddcca6d6.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [560, 120, 938, 877], \"layer_index\": \"L0\"}, {\"bbox_2d\": [30, 55, 971, 937], \"layer_index\": \"L1\"}, {\"bbox_2d\": [962, 923, 976, 952], \"layer_index\": \"L2\"}, {\"bbox_2d\": [24, 923, 38, 952], \"layer_index\": \"L3\"}, {\"bbox_2d\": [962, 47, 976, 75], \"layer_index\": \"L4\"}, {\"bbox_2d\": [23, 47, 38, 75], \"layer_index\": \"L5\"}, {\"bbox_2d\": [541, 782, 582, 785], \"layer_index\": \"L6\"}, {\"bbox_2d\": [918, 237, 958, 240], \"layer_index\": \"L7\"}, {\"bbox_2d\": [973, 685, 992, 723], \"layer_index\": \"L8\"}, {\"bbox_2d\": [513, 200, 559, 292], \"layer_index\": \"L9\"}, {\"bbox_2d\": [906, 828, 963, 848], \"layer_index\": \"L10\"}, {\"bbox_2d\": [523, 228, 582, 258], \"layer_index\": \"L11\"}, {\"bbox_2d\": [159, 650, 214, 658], \"layer_index\": \"L12\"}, {\"bbox_2d\": [82, 597, 572, 632], \"layer_index\": \"L13\"}, {\"bbox_2d\": [77, 367, 536, 575], \"layer_index\": \"L14\"}, {\"bbox_2d\": [0, 383, 69, 427], \"layer_index\": \"L15\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5acf72d44b568b8eec24bf5c",
+    "image": "5acf72d44b568b8eec24bf5c.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [80, 44, 937, 953], \"layer_index\": \"L1\"}, {\"bbox_2d\": [260, 351, 737, 433], \"layer_index\": \"L2\"}, {\"bbox_2d\": [261, 539, 738, 621], \"layer_index\": \"L3\"}, {\"bbox_2d\": [336, 468, 662, 551], \"layer_index\": \"L4\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e9f0a60499b85dcc7d16afd",
+    "image": "5e9f0a60499b85dcc7d16afd.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [369, 97, 405, 221], \"layer_index\": \"L1\"}, {\"bbox_2d\": [835, 239, 1000, 386], \"layer_index\": \"L2\"}, {\"bbox_2d\": [0, 368, 91, 708], \"layer_index\": \"L3\"}, {\"bbox_2d\": [70, 846, 114, 939], \"layer_index\": \"L4\"}, {\"bbox_2d\": [97, 126, 130, 236], \"layer_index\": \"L5\"}, {\"bbox_2d\": [547, 88, 578, 164], \"layer_index\": \"L6\"}, {\"bbox_2d\": [69, 533, 431, 733], \"layer_index\": \"L7\"}, {\"bbox_2d\": [77, 271, 423, 500], \"layer_index\": \"L8\"}, {\"bbox_2d\": [147, 125, 359, 254], \"layer_index\": \"L9\"}, {\"bbox_2d\": [80, 554, 420, 707], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  },
+  {
+    "id": "592d198195a7a863ddcd9706",
+    "image": "592d198195a7a863ddcd9706.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [356, 35, 1000, 968], \"layer_index\": \"L0\"}, {\"bbox_2d\": [60, 910, 342, 958], \"layer_index\": \"L1\"}, {\"bbox_2d\": [60, 126, 630, 332], \"layer_index\": \"L2\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e56467e1cc98b350a924421",
+    "image": "5e56467e1cc98b350a924421.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [0, 0, 427, 293], \"layer_index\": \"L1\"}, {\"bbox_2d\": [133, 88, 371, 257], \"layer_index\": \"L2\"}, {\"bbox_2d\": [113, 316, 425, 404], \"layer_index\": \"L3\"}, {\"bbox_2d\": [176, 521, 376, 539], \"layer_index\": \"L4\"}, {\"bbox_2d\": [538, 55, 704, 73], \"layer_index\": \"L5\"}, {\"bbox_2d\": [128, 580, 376, 592], \"layer_index\": \"L6\"}, {\"bbox_2d\": [210, 423, 427, 468], \"layer_index\": \"L7\"}, {\"bbox_2d\": [425, 109, 1000, 1000], \"layer_index\": \"L8\"}, {\"bbox_2d\": [371, 565, 479, 641], \"layer_index\": \"L9\"}, {\"bbox_2d\": [400, 592, 469, 614], \"layer_index\": \"L10\"}, {\"bbox_2d\": [371, 667, 479, 743], \"layer_index\": \"L11\"}, {\"bbox_2d\": [371, 769, 479, 845], \"layer_index\": \"L12\"}, {\"bbox_2d\": [371, 870, 479, 946], \"layer_index\": \"L13\"}, {\"bbox_2d\": [94, 600, 368, 627], \"layer_index\": \"L14\"}, {\"bbox_2d\": [503, 565, 661, 604], \"layer_index\": \"L15\"}, {\"bbox_2d\": [91, 680, 390, 693], \"layer_index\": \"L16\"}, {\"bbox_2d\": [126, 702, 328, 728], \"layer_index\": \"L17\"}, {\"bbox_2d\": [91, 773, 328, 811], \"layer_index\": \"L18\"}, {\"bbox_2d\": [34, 812, 331, 841], \"layer_index\": \"L19\"}, {\"bbox_2d\": [104, 886, 382, 899], \"layer_index\": \"L20\"}, {\"bbox_2d\": [34, 906, 328, 935], \"layer_index\": \"L21\"}, {\"bbox_2d\": [538, 466, 763, 484], \"layer_index\": \"L22\"}, {\"bbox_2d\": [503, 520, 661, 558], \"layer_index\": \"L23\"}, {\"bbox_2d\": [582, 99, 911, 259], \"layer_index\": \"L24\"}, {\"bbox_2d\": [721, 666, 971, 744], \"layer_index\": \"L25\"}, {\"bbox_2d\": [501, 711, 662, 737], \"layer_index\": \"L26\"}, {\"bbox_2d\": [501, 667, 661, 705], \"layer_index\": \"L27\"}, {\"bbox_2d\": [721, 792, 971, 910], \"layer_index\": \"L28\"}, {\"bbox_2d\": [523, 839, 671, 866], \"layer_index\": \"L29\"}, {\"bbox_2d\": [503, 793, 661, 831], \"layer_index\": \"L30\"}, {\"bbox_2d\": [679, 523, 692, 948], \"layer_index\": \"L31\"}, {\"bbox_2d\": [539, 109, 561, 251], \"layer_index\": \"L32\"}, {\"bbox_2d\": [398, 694, 467, 716], \"layer_index\": \"L33\"}, {\"bbox_2d\": [400, 794, 469, 816], \"layer_index\": \"L34\"}, {\"bbox_2d\": [397, 897, 466, 918], \"layer_index\": \"L35\"}, {\"bbox_2d\": [723, 520, 973, 637], \"layer_index\": \"L36\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5914298795a7a863ddcd7e16",
+    "image": "5914298795a7a863ddcd7e16.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 997], \"layer_index\": \"L0\"}, {\"bbox_2d\": [329, 19, 670, 771], \"layer_index\": \"L1\"}, {\"bbox_2d\": [339, 40, 660, 747], \"layer_index\": \"L2\"}, {\"bbox_2d\": [330, 873, 670, 959], \"layer_index\": \"L3\"}, {\"bbox_2d\": [329, 788, 669, 874], \"layer_index\": \"L4\"}, {\"bbox_2d\": [469, 575, 530, 688], \"layer_index\": \"L5\"}, {\"bbox_2d\": [472, 99, 528, 189], \"layer_index\": \"L6\"}, {\"bbox_2d\": [438, 895, 572, 971], \"layer_index\": \"L7\"}, {\"bbox_2d\": [346, 817, 654, 849], \"layer_index\": \"L8\"}, {\"bbox_2d\": [384, 438, 617, 554], \"layer_index\": \"L9\"}, {\"bbox_2d\": [386, 252, 617, 443], \"layer_index\": \"L10\"}, {\"bbox_2d\": [390, 197, 608, 255], \"layer_index\": \"L11\"}]"
+      }
+    ]
+  },
+  {
+    "id": "5e021a3d9fea0cc37428a398",
+    "image": "5e021a3d9fea0cc37428a398.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 1000, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [264, 316, 736, 652], \"layer_index\": \"L1\"}, {\"bbox_2d\": [406, 672, 589, 777], \"layer_index\": \"L2\"}, {\"bbox_2d\": [271, 730, 386, 736], \"layer_index\": \"L3\"}, {\"bbox_2d\": [613, 730, 729, 736], \"layer_index\": \"L4\"}, {\"bbox_2d\": [443, 0, 556, 268], \"layer_index\": \"L5\"}, {\"bbox_2d\": [479, 193, 520, 209], \"layer_index\": \"L6\"}, {\"bbox_2d\": [478, 37, 521, 137], \"layer_index\": \"L7\"}, {\"bbox_2d\": [455, 150, 543, 178], \"layer_index\": \"L8\"}, {\"bbox_2d\": [271, 840, 285, 881], \"layer_index\": \"L9\"}, {\"bbox_2d\": [551, 846, 572, 879], \"layer_index\": \"L10\"}, {\"bbox_2d\": [589, 848, 732, 869], \"layer_index\": \"L11\"}, {\"bbox_2d\": [307, 848, 434, 867], \"layer_index\": \"L12\"}]"
+      }
+    ]
+  },
+  {
+    "id": "58b6d12695a7a863ddccaab0",
+    "image": "58b6d12695a7a863ddccaab0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nPerform layer decomposition on this image. Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
+      },
+      {
+        "from": "gpt",
+        "value": "[{\"bbox_2d\": [0, 0, 999, 1000], \"layer_index\": \"L0\"}, {\"bbox_2d\": [513, 413, 808, 920], \"layer_index\": \"L1\"}, {\"bbox_2d\": [509, 218, 622, 558], \"layer_index\": \"L2\"}, {\"bbox_2d\": [182, 77, 511, 548], \"layer_index\": \"L3\"}, {\"bbox_2d\": [384, 525, 528, 820], \"layer_index\": \"L4\"}, {\"bbox_2d\": [192, 840, 455, 947], \"layer_index\": \"L5\"}, {\"bbox_2d\": [193, 738, 384, 837], \"layer_index\": \"L6\"}, {\"bbox_2d\": [386, 603, 508, 690], \"layer_index\": \"L7\"}, {\"bbox_2d\": [387, 550, 470, 578], \"layer_index\": \"L8\"}, {\"bbox_2d\": [648, 208, 818, 322], \"layer_index\": \"L9\"}, {\"bbox_2d\": [498, 73, 811, 213], \"layer_index\": \"L10\"}]"
+      }
+    ]
+  }
+]

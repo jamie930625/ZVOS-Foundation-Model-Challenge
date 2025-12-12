@@ -51,7 +51,9 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
 
     for layer_image, left_pos, top_pos, width, height, rotation_angle in layer_data:
         # Resize layer to specified dimensions
-        resized_layer = layer_image.resize((int(width), int(height)))
+        target_w = max(1, int(round(width)))
+        target_h = max(1, int(round(height)))
+        resized_layer = layer_image.resize((target_w,target_h))
 
         # Create transparent canvas
         canvas = Image.new("RGBA", (canvas_width, canvas_height), (0, 0, 0, 0))
@@ -60,7 +62,7 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
         positioned_canvas = paste_rotated_layer_on_canvas(
             canvas=canvas,
             layer_image=resized_layer,
-            bounding_box=(int(left_pos), int(top_pos), int(width), int(height)),
+            bounding_box=(int(left_pos), int(top_pos), target_w, target_h),
             rotation_angle=rotation_angle,
             opacity=1.0,
         )
