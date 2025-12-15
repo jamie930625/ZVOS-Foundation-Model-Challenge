@@ -175,6 +175,9 @@ BACKUP
 exps
 
 piccollage_captions_qwen.json
+testing/
+testting/
+ckpt/
 # not ignore the following files
 !assets/teaser.png
 !assets/natural_image_data/*/*.png

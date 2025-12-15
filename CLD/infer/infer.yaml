@@ -10,4 +10,7 @@ artplus_lora_dir: "ckpt/prism_ft_LoRA"
 lora_ckpt: "ckpt/decouple_LoRA/transformer"
 layer_ckpt: "ckpt/decouple_LoRA"
 adapter_lora_dir: "ckpt/decouple_LoRA/adapter"
-save_dir: ./testing
+save_dir: ./testting
+# Pipeline cache settings
+use_pipeline_cache: true
+pipeline_cache_dir: "/workspace/models/pipeline_cache"

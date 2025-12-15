@@ -9,6 +9,10 @@ from typing import List, Tuple
 
 from PIL import Image, ImageEnhance
 
+def clamp(value, min_value, max_value):
+    """Clamps a value to be within the inclusive range [min_value, max_value]."""
+    return max(min_value, min(max_value, value))
+
 
 def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
     """
@@ -52,7 +56,9 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
 
     for layer_image, left_pos, top_pos, width, height, rotation_angle in layer_data:
         # Resize layer to specified dimensions
-        resized_layer = layer_image.resize((int(width), int(height)))
+        target_w = max(1, int(round(width)))
+        target_h = max(1, int(round(height)))
+        resized_layer = layer_image.resize((target_w, target_h))
 
         # Create transparent canvas
         canvas = Image.new("RGBA", (canvas_width, canvas_height), (0, 0, 0, 0))
@@ -61,7 +67,7 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
         positioned_canvas, l, t, w, h = paste_rotated_layer_on_canvas(
             canvas=canvas,
             layer_image=resized_layer,
-            bounding_box=(int(left_pos), int(top_pos), int(width), int(height)),
+            bounding_box=(int(left_pos), int(top_pos), int(width), target_h),
             rotation_angle=rotation_angle,
             opacity=1.0,
         )
@@ -71,6 +77,10 @@ def prepare_layers_from_crello_sample(crello_sample: dict) -> List[Image.Image]:
         processed_layers.append(binary_alpha_layer)
 
         w0, h0, w1, h1 = l, t, l+w, t+h
+        w0 = clamp(w0, 0, canvas_width-1) 
+        h0 = clamp(h0, 0, canvas_height-1) 
+        w1 = clamp(w1, 0, canvas_width-1)
+        h1 = clamp(h1, 0, canvas_height-1)
         bounding_boxs.append([w0, h0, w1, h1])
 
     return zip(processed_layers, bounding_boxs)
