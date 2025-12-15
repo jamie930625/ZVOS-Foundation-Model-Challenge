@@ -282,7 +282,8 @@ class PicCollageTestingDataset(Dataset):
         bounding_boxes = sorted(item["parsed_layers"], key=lambda item: item["layer_id"])
 
         # 1. 處理 Whole Image
-        image_path = os.path.join(self.image_root, item["original_filename"])
+        filename =item["original_filename"]
+        image_path = os.path.join(self.image_root, filename)
         whole_img_RGBA, whole_img_RGB = get_img(image_path)
 
         
@@ -346,5 +347,6 @@ class PicCollageTestingDataset(Dataset):
             "height": H,
             "width": W,
             "layout": layout, 
-            "orig_size": (orig_canvas_W, orig_canvas_H)
+            "orig_size": (orig_canvas_W, orig_canvas_H),
+            "filename": filename
         }

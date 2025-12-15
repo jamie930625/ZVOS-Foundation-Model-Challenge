@@ -23,6 +23,7 @@ from models.pipeline import CustomFluxPipeline, CustomFluxPipelineCfgLayer
 from models.transp_vae import AutoencoderKLTransformerTraining as CustomVAE
 from tools.tools import load_config, seed_everything
 from tools.dataset import LayoutTrainDataset, PicCollageDataset, collate_fn
+from tools.crello_utils import convert_alpha_to_binary
 
 
 def get_cache_dir(config):
@@ -332,6 +333,8 @@ def inference_layout(config):
         adapter_img = batch["whole_img"][0]
         caption = batch["caption"][0]
         layer_boxes = get_input_box(batch["layout"][0]) 
+        filename = batch["filename"].rsplit('.', 1)[0]
+        orig_W, orig_H = batch["orig_size"]
 
         # Generate layers using pipeline
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
@@ -353,32 +356,19 @@ def inference_layout(config):
 
         # Remove batch dimension and ensure float32 dtype
         x_hat = x_hat.squeeze(0).permute(1, 0, 2, 3).to(torch.float32)
-        
-        this_index = f"case_{idx}"
-        case_dir = os.path.join(config['save_dir'], this_index)
-        os.makedirs(case_dir, exist_ok=True)
-        
-        # Save whole image_RGBA (X_hat[0]) and background_RGBA (X_hat[1])
-        whole_image_layer = (x_hat[0].permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
-        whole_image_rgba_image = Image.fromarray(whole_image_layer, "RGBA")
-        whole_image_rgba_image.save(os.path.join(case_dir, "whole_image_rgba.png"))
 
-        adapter_img.save(os.path.join(case_dir, "origin.png"))
-
-        background_layer = (x_hat[1].permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
-        background_rgba_image = Image.fromarray(background_layer, "RGBA")
-        background_rgba_image.save(os.path.join(case_dir, "background_rgba.png"))
-
-        x_hat = x_hat[2:]
+        x_hat = x_hat[1:]
         merged_image = image[1]
-        image = image[2:]
+        image = image[1:]
 
         # Save transparent VAE decoded results
         for layer_idx in range(x_hat.shape[0]):
             layer = x_hat[layer_idx]
             rgba_layer = (layer.permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
             rgba_image = Image.fromarray(rgba_layer, "RGBA")
-            rgba_image.save(os.path.join(case_dir, f"layer_{layer_idx}_rgba.png"))
+            resized_image = rgba_image.resize((orig_W, orig_H), Image.LANCZOS)
+            resized_image = convert_alpha_to_binary(resized_image)
+            resized_image.save(os.path.join(config["out_dir"], f"{filename}_{layer_idx}.png"))
 
         # Composite background and foreground layers
         for layer_idx in range(x_hat.shape[0]):
@@ -387,12 +377,9 @@ def inference_layout(config):
             merged_image = Image.alpha_composite(merged_image.convert('RGBA'), layer_image)
         
         # Save final composite images
-        merged_image.convert('RGB').save(os.path.join(config['save_dir'], "merged", f"{this_index}.png"))
-        merged_image.convert('RGB').save(os.path.join(case_dir, f"{this_index}.png"))
+        merged_image.convert('RGB').save(os.path.join(config['save_dir'], "merged", f"{filename}.png"))
         # Save final composite RGBA image
-        merged_image.save(os.path.join(config['save_dir'], "merged_rgba", f"{this_index}.png"))
-
-        print(f"Saved case {idx} to {case_dir}")
+        merged_image.save(os.path.join(config['save_dir'], "merged_rgba", f"{filename}.png"))
         idx += 1
 
     del pipeline
