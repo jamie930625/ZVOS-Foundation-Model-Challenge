@@ -6,6 +6,8 @@ from datasets import load_dataset, concatenate_datasets
 import torchvision.transforms as T
 from collections import defaultdict
 from tools.crello_utils import prepare_layers_from_crello_sample
+import json
+import os
 
 def collate_fn(batch):
     pixels_RGBA = [torch.stack(item["pixel_RGBA"]) for item in batch]  # [L, C, H, W]
@@ -105,8 +107,8 @@ class LayoutTrainDataset(Dataset):
 
             W_img, H_img = w1 - w0, h1 - h0
             if img_RGBA.size != (W_img, H_img):
-                img_RGBA = img_RGBA.resize((W_img, H_img), Image.BILINEAR)
-                img_RGB  = img_RGB.resize((W_img, H_img), Image.BILINEAR)
+                img_RGBA = img_RGBA.resize((W_img, H_img), Image.LANCZOS)
+                img_RGB  = img_RGB.resize((W_img, H_img), Image.LANCZOS)
 
             canvas_RGBA.paste(img_RGBA, (w0, h0), img_RGBA)
             canvas_RGB.paste(img_RGB, (w0, h0))
@@ -164,8 +166,8 @@ class PicCollageDataset(Dataset):
         
         # 如果尺寸不是 32 倍數，進行微幅 Resize
         if (target_W != W_preview) or (target_H != H_preview):
-            whole_img_RGBA = whole_img_RGBA.resize((target_W, target_H), Image.BILINEAR)
-            whole_img_RGB = whole_img_RGB.resize((target_W, target_H), Image.BILINEAR)
+            whole_img_RGBA = whole_img_RGBA.resize((target_W, target_H), Image.LANCZOS)
+            whole_img_RGB = whole_img_RGB.resize((target_W, target_H), Image.LANCZOS)
             
         # 這是我們統一的目標畫布尺寸
         W, H = target_W, target_H
@@ -210,8 +212,8 @@ class PicCollageDataset(Dataset):
 
             # 將素材 Resize 到正確大小
             if elem_RGBA.size != (elem_w, elem_h):
-                elem_RGBA = elem_RGBA.resize((elem_w, elem_h), Image.BILINEAR)
-                elem_RGB = elem_RGB.resize((elem_w, elem_h), Image.BILINEAR)
+                elem_RGBA = elem_RGBA.resize((elem_w, elem_h), Image.LANCZOS)
+                elem_RGB = elem_RGB.resize((elem_w, elem_h), Image.LANCZOS)
 
             # 【核心修正 C】: 建立全尺寸透明畫布，並貼上素材
             # 這樣每個圖層輸出的 Tensor 都是 [C, H, W]，stack 就不會報錯
@@ -235,4 +237,111 @@ class PicCollageDataset(Dataset):
             "height": H,
             "width": W,
             "layout": layout, 
+        }
+    
+class PicCollageTestingDataset(Dataset):
+    def __init__(self, image_root, json_file):
+        self.image_root = image_root
+        self.dataset = json.load(json_file)
+        self.to_tensor = T.ToTensor()
+        self.min_resolution = 541
+    def resize_image_smart(self, image, min_size=541):
+        """
+        If the shortest edge is smaller than min_size, resize dimensions by 2x.
+        """
+        w, h = image.size
+        short_edge = min(w, h)
+        
+        if short_edge < min_size:
+            w = w * 2
+            h = h * 2
+        
+        return (w, h)
+
+    def __len__(self):
+        return len(self.dataset)
+
+    def __getitem__(self, idx):
+        item = self.dataset[idx]
+
+        # 輔助函式：處理 RGBA 轉 RGB (背景填灰)
+        def rgba2rgb(img_RGBA):
+            img_RGB = Image.new("RGB", img_RGBA.size, (128, 128, 128))
+            img_RGB.paste(img_RGBA, mask=img_RGBA.split()[3])
+            return img_RGB
+
+        # 輔助函式：讀取圖片
+        def get_img(x):
+            if isinstance(x, str):
+                img_RGBA = Image.open(x).convert("RGBA")
+            else:
+                img_RGBA = x.convert("RGBA")
+            img_RGB = rgba2rgb(img_RGBA)
+            return img_RGBA, img_RGB
+        
+        bounding_boxes = sorted(item["parsed_layers"], key=lambda item: item["layer_id"])
+
+        # 1. 處理 Whole Image
+        image_path = os.path.join(self.image_root, item["original_filename"])
+        whole_img_RGBA, whole_img_RGB = get_img(image_path)
+
+        
+        
+        # 取得原始 image 的尺寸
+        orig_canvas_W, orig_canvas_H = whole_img_RGBA.size
+
+        target_W, target_H = self.resize_image_smart(whole_img_RGBA)
+        
+        # 【重要修正 A】: 確保長寬是 32 的倍數 (DiT/VAE 模型需求)
+        # 我們微調 preview 的尺寸，讓它能被 32 整除
+        target_W = (target_W // 32) * 32
+        target_H = (target_H // 32) * 32
+        
+        # 如果尺寸不是 32 倍數，進行微幅 Resize
+        if (target_W != W) or (target_H != orig_canvas_H):
+            H = whole_img_RGBA.resize((target_W, target_H), Image.LANCZOS)
+            whole_img_RGB = whole_img_RGB.resize((target_W, target_H), Image.LANCZOS)
+            
+        # 這是我們統一的目標畫布尺寸
+        W, H = target_W, target_H
+
+        # 計算縮放比例 (bbox input range (0, 1000))
+        scale_w = W / 1000
+        scale_h = H / 1000
+
+        # 2. 初始化列表 (放入底圖)
+        # 注意：這裡的 base_layout 也要用新尺寸
+        base_layout = [0, 0, W - 1, H - 1] 
+
+        layout = [base_layout]
+
+        # 3. 迴圈處理各個圖層
+        for bounding_box in bounding_boxes:
+            # 取得原始 BBox
+            w0, h0, w1, h1 = bounding_box
+            
+            # 【重要修正 B】: 將 BBox 映射到我們的新畫布尺寸 (W, H)
+            new_w0 = int(w0 * scale_w)
+            new_h0 = int(h0 * scale_h)
+            new_w1 = int(w1 * scale_w)
+            new_h1 = int(h1 * scale_h)
+            
+            # 計算素材在畫面上的實際大小
+            elem_w = new_w1 - new_w0
+            elem_h = new_h1 - new_h0
+            
+            # 防呆：如果縮放後尺寸 <= 0，跳過
+            if elem_w <= 0 or elem_h <= 0:
+                continue
+
+            # 加入列表
+            layout.append([new_w0, new_h0, new_w1, new_h1])
+
+        return {
+            "whole_img": whole_img_RGB,
+            "caption": "",
+            "height": H,
+            "width": W,
+            "layout": layout, 
+            "orig_size": (orig_canvas_W, orig_canvas_H)
         }
