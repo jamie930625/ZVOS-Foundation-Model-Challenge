@@ -225,7 +225,7 @@ if __name__ == "__main__":
     # preview_single_image(json_data, IMAGE_DIR, index=0)
     
     # Option 2: Preview multiple images
-    preview_multiple_images(json_data, IMAGE_DIR, num_images=50)
+    preview_multiple_images(json_data, IMAGE_DIR, num_images=20)
     
     # Option 3: Save all annotated images
-    save_annotated_images(json_data, IMAGE_DIR, OUTPUT_DIR, max_images=50)
+    save_annotated_images(json_data, IMAGE_DIR, OUTPUT_DIR, max_images=20)

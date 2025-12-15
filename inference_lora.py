@@ -200,10 +200,10 @@ def main():
             
         # 取得圖片與 ID
         image = example['preview']
-        # Dataset 的 id 可能是純數字，Local 則是檔名
         img_id = str(example.get('id', f'img_{i}'))
-        # 為了檔名安全，清理一下 id
-        safe_id = "".join([c for c in img_id if c.isalnum() or c in ('-','_','.')])
+        # Remove extension and clean filename
+        safe_id = os.path.splitext(img_id)[0]  # Remove extension
+        safe_id = "".join([c for c in safe_id if c.isalnum() or c in ('-','_')])
         
         print(f"\n--- Processing Image {i+1} (ID: {safe_id}) ---")
         
@@ -236,7 +236,7 @@ def main():
         # 存檔邏輯：區分 Dataset 輸出和 Local 輸出
         prefix = "dataset" if args.mode == "dataset" else "local"
         log_filename = os.path.join(OUTPUT_DIR, f"{prefix}_{safe_id}.txt")
-        img_filename = os.path.join(OUTPUT_DIR, f"{prefix}_{safe_id}.jpg")
+        img_filename = os.path.join(OUTPUT_DIR, f"{prefix}_{safe_id}.png")
         
         with open(log_filename, "w", encoding="utf-8") as f:
             f.write(output_text)
