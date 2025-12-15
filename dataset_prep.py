@@ -11,7 +11,7 @@ from src.utils.crello_utils import prepare_layers_from_crello_sample
 # --- Configuration ---
 DATASET_NAME = "WalkerHsu/DLCV2025_final_project_piccollage"
 IMAGE_DIR = "./piccollage_qwen_images" # Directory to save composite images
-JSON_OUTPUT_PATH = "./piccollage_qwen_ft.json"
+JSON_OUTPUT_PATH = "./piccollage_qwen_ft_2.json"
 INSTRUCTION_PROMPT = (
     "Perform layer decomposition on this image. "
     "Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. "

@@ -9,8 +9,8 @@ MODEL_NAME="Qwen/Qwen3-VL-8B-Instruct"
 
 export PYTHONPATH=src:$PYTHONPATH
 
-GLOBAL_BATCH_SIZE=30
-BATCH_PER_DEVICE=2
+GLOBAL_BATCH_SIZE=32
+BATCH_PER_DEVICE=1
 NUM_DEVICES=1
 GRAD_ACCUM_STEPS=$((GLOBAL_BATCH_SIZE / (BATCH_PER_DEVICE * NUM_DEVICES)))
 
@@ -18,8 +18,9 @@ GRAD_ACCUM_STEPS=$((GLOBAL_BATCH_SIZE / (BATCH_PER_DEVICE * NUM_DEVICES)))
 
 # If you want to set the min pixels and max pixels for Qwen3-VL, You should set as (N * 32 * 32)
 
-deepspeed src/train/train_sft.py \
-    --use_liger_kernel False \
+    # --deepspeed scripts/zero2_offload.json \
+python src/train/train_sft.py \
+    --use_liger_kernel false \
     --lora_enable True \
     --use_dora False \
     --lora_namespan_exclude "['lm_head', 'embed_tokens']" \
@@ -27,10 +28,9 @@ deepspeed src/train/train_sft.py \
     --lora_alpha 64 \
     --lora_dropout 0.05 \
     --num_lora_modules -1 \
-    --deepspeed scripts/zero2_offload.json \
     --model_id $MODEL_NAME \
-    --data_path ../piccollage_qwen_ft.json \
-    --image_folder ../piccollage_qwen_images \
+    --data_path ../piccollage_qwen_ft_filtered1.json \
+    --image_folder ../../piccollage_qwen_images \
     --remove_unused_columns False \
     --freeze_vision_tower False \
     --freeze_llm True \
@@ -39,10 +39,10 @@ deepspeed src/train/train_sft.py \
     --fp16 False \
     --disable_flash_attn2 False \
     --output_dir output/testing_lora \
-    --num_train_epochs 1 \
+    --num_train_epochs 5 \
     --per_device_train_batch_size $BATCH_PER_DEVICE \
     --gradient_accumulation_steps $GRAD_ACCUM_STEPS \
-    --image_min_pixels $((256 * 32 * 32)) \
+    --image_min_pixels $((512 * 32 * 32)) \
     --image_max_pixels $((1280 * 32 * 32)) \
     --learning_rate 1e-4 \
     --merger_lr 1e-5 \
@@ -54,8 +54,9 @@ deepspeed src/train/train_sft.py \
     --tf32 True \
     --gradient_checkpointing True \
     --report_to tensorboard \
-    --lazy_preprocess false \
+    --lazy_preprocess true \
     --save_strategy "steps" \
-    --save_steps 200 \
-    --save_total_limit 10 \
-    --dataloader_num_workers 4
+    --save_steps 400 \
+    --save_total_limit 5 \
+    --dataloader_num_workers 1 \
+    --resume_from_checkpoint True

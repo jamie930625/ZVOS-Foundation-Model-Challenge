@@ -6,7 +6,7 @@ from collections import Counter
 import matplotlib.pyplot as plt
 
 # ================= 設定 =================
-JSON_PATH = "./piccollage_qwen_ft.json"  # 你的訓練資料路徑
+JSON_PATH = "./piccollage_qwen_ft_filtered.json"  # 你的訓練資料路徑
 # =======================================
 
 def extract_max_layer(gpt_value):
@@ -112,7 +112,7 @@ def main():
         percentage = (count / len(layer_counts)) * 100
         # 繪製簡單的文字長條圖
         bar = "|" * int(percentage / 2) 
-        print(f"Layer Count {num_layers:2d} (Max L{num_layers-1:2d}): {count:5d} images ({percentage:5.1f}%) {bar}")
+        print(f"Layer Count {num_layers:2d} (Max L{num_layers-1:2d}): {count:5d} images ({percentage:5.2f}%) {bar}")
 
 if __name__ == "__main__":
     main()
