@@ -314,7 +314,7 @@ class PicCollageTestingDataset(Dataset):
         w0, h0, w1, h1 = bounding_boxes[0], bounding_boxes[1], bounding_boxes[2], bounding_boxes[3]
         base_layout = [0, 0, W - 1, H - 1]
         layout = [base_layout]
-        if (0, 0, W-1, H-1) == (w0, h0, w1, h1):
+        if (0, 0, 1000, 1000) == (w0, h0, w1, h1):
             bounding_boxes = bounding_boxes[1:]
             layout = []
 
