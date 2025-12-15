@@ -3,6 +3,8 @@ import re
 import random
 import os
 import json
+import argparse
+import glob
 from PIL import Image, ImageDraw, ImageFont
 from transformers import AutoModelForImageTextToText, AutoProcessor
 from qwen_vl_utils import process_vision_info
@@ -15,7 +17,7 @@ DATASET_ID = "WalkerHsu/DLCV2025_final_project_piccollage"
 
 # 輸出設定
 OUTPUT_DIR = "inference_results"
-NUM_TEST_IMAGES = 10
+LOCAL_INPUT_DIR = "inputs"  # 本地圖片資料夾
 
 # Prompt：維持之前的設定
 PROMPT_TEXT = (
@@ -25,7 +27,14 @@ PROMPT_TEXT = (
 )
 
 # ================= 2. 解析與視覺化工具 (Utils) =================
-# (這部分與之前相同，無需更動)
+
+def get_args():
+    parser = argparse.ArgumentParser(description="Qwen-VL Inference Switcher")
+    parser.add_argument("--mode", type=str, default="dataset", choices=["dataset", "local"], 
+                        help="Choose inference source: 'dataset' (HuggingFace) or 'local' (inputs folder)")
+    parser.add_argument("--num_images", type=int, default=10, 
+                        help="Number of images to test (only affects dataset mode)")
+    return parser.parse_args()
 
 def get_color(layer_id):
     random.seed(layer_id * 999)
@@ -138,18 +147,34 @@ def visualize_result(image, output_text, save_path):
     vis_img.save(save_path)
     print(f"[SUCCESS] Saved visualization to {save_path}")
 
+def load_local_images(input_dir):
+    """讀取 inputs 資料夾下的所有圖片"""
+    valid_exts = ['*.png', '*.jpg', '*.jpeg', '*.bmp', '*.webp']
+    image_paths = []
+    for ext in valid_exts:
+        image_paths.extend(glob.glob(os.path.join(input_dir, ext)))
+    
+    print(f"[INFO] Found {len(image_paths)} images in '{input_dir}'")
+    
+    for path in image_paths:
+        try:
+            img = Image.open(path)
+            filename = os.path.basename(path)
+            yield {"preview": img, "id": filename}
+        except Exception as e:
+            print(f"[WARN] Failed to load {path}: {e}")
+
 # ================= 3. 主程式 (A40 Optimized) =================
 
 def main():
+    args = get_args()
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
+    print(f"[INFO] Mode: {args.mode}")
     print(f"[INFO] Using Device: CUDA (Ampere A40)")
     print(f"[INFO] Model: {MODEL_ID}")
     
     # --- A. 載入模型 (原生 bfloat16 + Flash Attention 2) ---
-    # A40 有 48GB VRAM，跑 8B 模型不需要量化 (佔用約 16-20GB)
-    # 使用 bfloat16 可以獲得最佳性能與精度
-    
     try:
         model = AutoModelForImageTextToText.from_pretrained(
             MODEL_ID,
@@ -164,20 +189,35 @@ def main():
         print("請確認已安裝 flash-attn: pip install flash-attn --no-build-isolation")
         return
 
-    # --- B. 載入資料集 ---
-    print(f"[INFO] Streaming dataset: {DATASET_ID}...")
-    ds = load_dataset(DATASET_ID, split="train", streaming=True)
+    # --- B. 選擇資料來源 ---
+    if args.mode == "dataset":
+        print(f"[INFO] Streaming dataset: {DATASET_ID}...")
+        ds = load_dataset(DATASET_ID, split="train", streaming=True)
+        data_iterable = ds
+        limit = args.num_images
+    else:
+        print(f"[INFO] Loading local images from: {LOCAL_INPUT_DIR}...")
+        if not os.path.exists(LOCAL_INPUT_DIR):
+            print(f"[ERROR] Directory '{LOCAL_INPUT_DIR}' not found! Please create it and put images inside.")
+            return
+        data_iterable = load_local_images(LOCAL_INPUT_DIR)
+        limit = 99999
 
     # --- C. 批次推論 ---
-    print(f"[INFO] Starting inference on first {NUM_TEST_IMAGES} images...")
+    print(f"[INFO] Starting inference...")
     
-    for i, example in enumerate(ds):
-        if i >= NUM_TEST_IMAGES:
+    for i, example in enumerate(data_iterable):
+        if args.mode == "dataset" and i >= limit:
             break
             
-        print(f"\n--- Processing Image {i+1}/{NUM_TEST_IMAGES} ---")
-        
         image = example['preview']
+        img_id = str(example.get('id', f'img_{i}'))
+        # Remove extension and clean filename
+        safe_id = os.path.splitext(img_id)[0]  # Remove extension
+        safe_id = "".join([c for c in safe_id if c.isalnum() or c in ('-','_')])
+        
+        print(f"\n--- Processing Image {i+1} (ID: {safe_id}) ---")
+        
         if image.mode != "RGB":
             image = image.convert("RGB")
             
@@ -203,7 +243,6 @@ def main():
         ).to("cuda")
         
         # 3. 生成 (Inference)
-        # 在 A40 上通常可以稍微加大 max_new_tokens
         generated_ids = model.generate(**inputs, max_new_tokens=1024)
         
         generated_ids_trimmed = [
@@ -219,8 +258,9 @@ def main():
         
         print("Model Output Snippet:", output_text[:200] + "..." if len(output_text) > 200 else output_text)
         
-        # 5. 視覺化
-        save_filename = os.path.join(OUTPUT_DIR, f"result_{i:03d}.jpg")
+        # 5. 視覺化與存檔
+        prefix = "dataset" if args.mode == "dataset" else "local"
+        save_filename = os.path.join(OUTPUT_DIR, f"{prefix}_{safe_id}.png")
         visualize_result(image, output_text, save_filename)
 
     print(f"\n[DONE] Check the '{OUTPUT_DIR}' folder for results.")
