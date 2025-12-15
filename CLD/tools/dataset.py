@@ -311,14 +311,17 @@ class PicCollageTestingDataset(Dataset):
 
         # 2. 初始化列表 (放入底圖)
         # 注意：這裡的 base_layout 也要用新尺寸
-        base_layout = [0, 0, W - 1, H - 1] 
-
+        w0, h0, w1, h1 = bounding_boxes[0], bounding_boxes[1], bounding_boxes[2], bounding_boxes[3]
+        base_layout = [0, 0, W - 1, H - 1]
         layout = [base_layout]
+        if (0, 0, W-1, H-1) == (w0, h0, w1, h1):
+            bounding_boxes = bounding_boxes[1:]
+            layout = []
 
         # 3. 迴圈處理各個圖層
         for bounding_box in bounding_boxes:
             # 取得原始 BBox
-            w0, h0, w1, h1 = bounding_box
+            w0, h0, w1, h1 = bounding_box[0], bounding_box[1], bounding_box[2], bounding_box[3]
             
             # 【重要修正 B】: 將 BBox 映射到我們的新畫布尺寸 (W, H)
             new_w0 = int(w0 * scale_w)
