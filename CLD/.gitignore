@@ -177,7 +177,9 @@ exps
 piccollage_captions_qwen.json
 testing/
 testting/
+output/
 ckpt/
+first.zip
 # not ignore the following files
 !assets/teaser.png
 !assets/natural_image_data/*/*.png

@@ -10,19 +10,17 @@ import json
 import os
 
 def collate_fn(batch):
-    pixels_RGBA = [torch.stack(item["pixel_RGBA"]) for item in batch]  # [L, C, H, W]
-    pixels_RGB  = [torch.stack(item["pixel_RGB"])  for item in batch]  # [L, C, H, W]
-    pixels_RGBA = torch.stack(pixels_RGBA)  # [B, L, C, H, W]
-    pixels_RGB  = torch.stack(pixels_RGB)   # [B, L, C, H, W]
 
     return {
-        "pixel_RGBA": pixels_RGBA,
-        "pixel_RGB": pixels_RGB,
         "whole_img": [item["whole_img"] for item in batch],
         "caption": [item["caption"] for item in batch],
         "height": [item["height"] for item in batch],
         "width": [item["width"] for item in batch],
-        "layout": [item["layout"] for item in batch],
+        "layout": [item["layout"] for item in batch], 
+        "orig_width": [item["orig_width"] for item in batch],   # 傳回原始寬
+        "orig_height": [item["orig_height"] for item in batch], # 傳回原始高
+        "image_name": [item["image_name"] for item in batch],   # 傳回檔名
+        "id": [item["id"] for item in batch]
     }
 
 class LayoutTrainDataset(Dataset):
@@ -240,22 +238,25 @@ class PicCollageDataset(Dataset):
         }
     
 class PicCollageTestingDataset(Dataset):
-    def __init__(self, image_root, json_file):
+    def __init__(self, image_root, bboxs_json_file, captions_json_file):
         self.image_root = image_root
-        self.dataset = json.load(json_file)
+        
+        # 修正 JSON 讀取錯誤 (加上 open)
+        with open(bboxs_json_file, 'r', encoding='utf-8') as f:
+            self.dataset = json.load(f)
+            
+        with open(captions_json_file, 'r', encoding='utf-8') as f:    
+            self.captions = json.load(f)
+            
         self.to_tensor = T.ToTensor()
-        self.min_resolution = 541
+        
     def resize_image_smart(self, image, min_size=541):
-        """
-        If the shortest edge is smaller than min_size, resize dimensions by 2x.
-        """
         w, h = image.size
         short_edge = min(w, h)
-        
         if short_edge < min_size:
-            w = w * 2
-            h = h * 2
-        
+    
+            w = int(w * 2)
+            h = int(h * 2)
         return (w, h)
 
     def __len__(self):
@@ -264,89 +265,90 @@ class PicCollageTestingDataset(Dataset):
     def __getitem__(self, idx):
         item = self.dataset[idx]
 
-        # 輔助函式：處理 RGBA 轉 RGB (背景填灰)
+        # --- 1. 讀取圖片 ---
+        # JSON 裡的 id 是 "piccollage_035"，對應 caption key
+        # JSON 裡的 original_filename 是 "piccollage_035.png"
+        item_id = item["id"] 
+        filename = item["original_filename"]
+        
+        # 嘗試讀取 Caption，如果沒有就給預設值
+        caption = self.captions.get(item_id, "A graphic design layout.")
+        
+        image_path = os.path.join(self.image_root, filename)
+        
+        # 讀圖函式
         def rgba2rgb(img_RGBA):
             img_RGB = Image.new("RGB", img_RGBA.size, (128, 128, 128))
             img_RGB.paste(img_RGBA, mask=img_RGBA.split()[3])
             return img_RGB
 
-        # 輔助函式：讀取圖片
-        def get_img(x):
-            if isinstance(x, str):
-                img_RGBA = Image.open(x).convert("RGBA")
-            else:
-                img_RGBA = x.convert("RGBA")
-            img_RGB = rgba2rgb(img_RGBA)
-            return img_RGBA, img_RGB
-        
-        bounding_boxes = sorted(item["parsed_layers"], key=lambda item: item["layer_id"])
+        img_RGBA = Image.open(image_path).convert("RGBA")
+        img_RGB = rgba2rgb(img_RGBA)
 
-        # 1. 處理 Whole Image
-        filename =item["original_filename"]
-        image_path = os.path.join(self.image_root, filename)
-        whole_img_RGBA, whole_img_RGB = get_img(image_path)
-
+        # --- 2. 處理尺寸 ---
+        orig_canvas_W, orig_canvas_H = img_RGBA.size
         
+        # 決定 Resize 目標
+        target_W, target_H = self.resize_image_smart(img_RGBA)
         
-        # 取得原始 image 的尺寸
-        orig_canvas_W, orig_canvas_H = whole_img_RGBA.size
-
-        target_W, target_H = self.resize_image_smart(whole_img_RGBA)
+        # 強制對齊 32 (FLUX/DiT 需求)
+        target_W = (target_W // 32) * 32 if target_W % 32 != 0 else target_W
+        target_H = (target_H // 32) * 32 if target_H % 32 != 0 else target_H
         
-        # 【重要修正 A】: 確保長寬是 32 的倍數 (DiT/VAE 模型需求)
-        # 我們微調 preview 的尺寸，讓它能被 32 整除
-        target_W = (target_W // 32) * 32
-        target_H = (target_H // 32) * 32
-        
-        # 如果尺寸不是 32 倍數，進行微幅 Resize
-        if (target_W != W) or (target_H != orig_canvas_H):
-            H = whole_img_RGBA.resize((target_W, target_H), Image.LANCZOS)
-            whole_img_RGB = whole_img_RGB.resize((target_W, target_H), Image.LANCZOS)
+        # 執行 Resize
+        if (target_W != orig_canvas_W) or (target_H != orig_canvas_H):
+            img_RGBA = img_RGBA.resize((target_W, target_H), Image.LANCZOS)
+            img_RGB = img_RGB.resize((target_W, target_H), Image.LANCZOS)
             
-        # 這是我們統一的目標畫布尺寸
         W, H = target_W, target_H
 
-        # 計算縮放比例 (bbox input range (0, 1000))
-        scale_w = W / 1000
-        scale_h = H / 1000
+        # --- 3. 處理 Layout (BBox) ---
+        # JSON 裡的 parsed_layers 是一個 list of dicts
+        layers_data = sorted(item["parsed_layers"], key=lambda x: x["layer_id"])
+        
+        scale_w = W / 1000.0
+        scale_h = H / 1000.0
 
-        # 2. 初始化列表 (放入底圖)
-        # 注意：這裡的 base_layout 也要用新尺寸
-        w0, h0, w1, h1 = bounding_boxes[0], bounding_boxes[1], bounding_boxes[2], bounding_boxes[3]
+        # 初始化 Layout: 第一個元素永遠是「全版背景」
         base_layout = [0, 0, W - 1, H - 1]
         layout = [base_layout]
-        if (0, 0, 1000, 1000) == (w0, h0, w1, h1):
-            bounding_boxes = bounding_boxes[1:]
-            layout = []
 
-        # 3. 迴圈處理各個圖層
-        for bounding_box in bounding_boxes:
-            # 取得原始 BBox
-            w0, h0, w1, h1 = bounding_box[0], bounding_box[1], bounding_box[2], bounding_box[3]
+        start_idx = 0
+        if len(layers_data) > 0:
+            first_bbox = layers_data[0]["bbox"]
+            if (first_bbox[2] - first_bbox[0] < 900) or (first_bbox[3] - first_bbox[1] < 900):
+                print("[INFO] Adding background")
+                layout.append(base_layout)
+
+        # 遍歷剩下的圖層
+        for i in range(start_idx, len(layers_data)):
+            layer_info = layers_data[i]
+            bbox = layer_info["bbox"] # [x1, y1, x2, y2]
             
-            # 【重要修正 B】: 將 BBox 映射到我們的新畫布尺寸 (W, H)
+            w0, h0, w1, h1 = bbox[0], bbox[1], bbox[2], bbox[3]
+
+            # 映射座標
             new_w0 = int(w0 * scale_w)
             new_h0 = int(h0 * scale_h)
             new_w1 = int(w1 * scale_w)
             new_h1 = int(h1 * scale_h)
-            
-            # 計算素材在畫面上的實際大小
-            elem_w = new_w1 - new_w0
-            elem_h = new_h1 - new_h0
-            
-            # 防呆：如果縮放後尺寸 <= 0，跳過
-            if elem_w <= 0 or elem_h <= 0:
-                continue
 
-            # 加入列表
+            # Clamp (確保不超出邊界)
+            new_w0 = max(0, min(new_w0, W - 1))
+            new_h0 = max(0, min(new_h0, H - 1))
+            new_w1 = max(new_w0 + 1, min(new_w1, W)) # 確保 w1 > w0
+            new_h1 = max(new_h0 + 1, min(new_h1, H)) # 確保 h1 > h0
+
             layout.append([new_w0, new_h0, new_w1, new_h1])
 
         return {
-            "whole_img": whole_img_RGB,
-            "caption": "",
+            "whole_img": img_RGB,
+            "caption": caption,
             "height": H,
             "width": W,
             "layout": layout, 
-            "orig_size": (orig_canvas_W, orig_canvas_H),
-            "filename": filename
+            "orig_width": orig_canvas_W,   # 傳回原始寬
+            "orig_height": orig_canvas_H,  # 傳回原始高
+            "image_name": filename,        # 傳回檔名
+            "id": item_id
         }

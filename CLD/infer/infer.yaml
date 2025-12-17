@@ -11,7 +11,10 @@ lora_ckpt: "ckpt/decouple_LoRA/transformer"
 layer_ckpt: "ckpt/decouple_LoRA"
 adapter_lora_dir: "ckpt/decouple_LoRA/adapter"
 save_dir: ./testting
-out_dir: ./
+out_dir: ./output
+image_root: /workspace/inputs
+bboxs_json_file: /workspace/all_results.json
+captions_json_file: /workspace/piccollage_captions_qwen3.json
 # Pipeline cache settings
 use_pipeline_cache: true
 pipeline_cache_dir: "/workspace/models/pipeline_cache"

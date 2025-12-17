@@ -22,7 +22,7 @@ from models.mmdit import CustomFluxTransformer2DModel
 from models.pipeline import CustomFluxPipeline, CustomFluxPipelineCfgLayer
 from models.transp_vae import AutoencoderKLTransformerTraining as CustomVAE
 from tools.tools import load_config, seed_everything
-from tools.dataset import LayoutTrainDataset, PicCollageDataset, collate_fn
+from tools.dataset import LayoutTrainDataset, PicCollageDataset, PicCollageTestingDataset, collate_fn
 from tools.crello_utils import convert_alpha_to_binary
 
 
@@ -53,9 +53,7 @@ def save_pipeline_cache(pipeline, multiLayer_adapter, transformer, config):
     
     print(f"[INFO] Pipeline cache saved. ({time.time() - start:.2f}s)", flush=True)
 
-
 def load_pipeline_from_cache(config):
-    """Load pipeline from cache if available."""
     cache_dir = get_cache_dir(config)
     cache_marker = os.path.join(cache_dir, "cache_info.txt")
     
@@ -63,83 +61,85 @@ def load_pipeline_from_cache(config):
         return None
     
     print(f"[INFO] Found pipeline cache at {cache_dir}, loading...", flush=True)
-    timings = {}
-    
+    import gc 
+    timings = {} # 【已補上】初始化計時字典
+
     try:
-        # Load transformer
+        # 1. 建立 Transformer 空殼
         start = time.time()
-        print("[INFO] Loading cached Transformer model...", flush=True)
+        print("[INFO] Building Transformer skeleton...", flush=True)
         transformer_orig = FluxTransformer2DModel.from_pretrained(
             config.get('transformer_varient', config['pretrained_model_name_or_path']),
             subfolder="" if 'transformer_varient' in config else "transformer",
-            revision=config.get('revision', None),
-            variant=config.get('variant', None),
             torch_dtype=torch.bfloat16,
             cache_dir=config.get('cache_dir', None),
+            local_files_only=True, 
         )
-        
         mmdit_config = dict(transformer_orig.config)
         mmdit_config["_class_name"] = "CustomSD3Transformer2DModel"
         mmdit_config["max_layer_num"] = config['max_layer_num']
         mmdit_config = FrozenDict(mmdit_config)
-        
-        transformer = CustomFluxTransformer2DModel.from_config(mmdit_config).to(dtype=torch.bfloat16).to("cuda")
-        
-        # Load cached fused weights
-        transformer_state = torch.load(os.path.join(cache_dir, "transformer_fused.pth"), map_location="cuda")
-        transformer.load_state_dict(transformer_state, strict=False)
         del transformer_orig
-        timings['load_cached_transformer'] = time.time() - start
-        print(f"[INFO] Loaded cached Transformer. ({timings['load_cached_transformer']:.2f}s)", flush=True)
-        
-        # Load MultiLayer-Adapter
+        gc.collect()
+
+        transformer = CustomFluxTransformer2DModel.from_config(mmdit_config).to(dtype=torch.bfloat16).to("cuda")
+        timings['build_transformer_skeleton'] = time.time() - start # 計時結束
+
+        # 2. 載入 "已 Fused" 的權重
         start = time.time()
-        print("[INFO] Loading cached MultiLayer-Adapter...", flush=True)
+        print("[INFO] Loading fused weights to CPU RAM first...", flush=True)
+        state_dict = torch.load(os.path.join(cache_dir, "transformer_fused.pth"), map_location="cpu")
+        
+        print("[INFO] Copying weights from CPU to GPU...", flush=True)
+        missing, unexpected = transformer.load_state_dict(state_dict, strict=False)
+        
+        del state_dict
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        timings['load_fused_transformer_weights'] = time.time() - start # 計時結束
+
+        print("[INFO] Transformer loaded (Fused).", flush=True)
+        
+        # 3. 載入 Adapter
+        start = time.time()
+        print("[INFO] Loading Adapter...", flush=True)
         multiLayer_adapter = MultiLayerAdapter.from_pretrained(config['pretrained_adapter_path']).to(torch.bfloat16).to("cuda")
-        adapter_state = torch.load(os.path.join(cache_dir, "multilayer_adapter_fused.pth"), map_location="cuda")
+        adapter_state = torch.load(os.path.join(cache_dir, "multilayer_adapter_fused.pth"), map_location="cpu")
         multiLayer_adapter.load_state_dict(adapter_state, strict=False)
-        multiLayer_adapter.set_layerPE(transformer.layer_pe, transformer.max_layer_num)
-        timings['load_cached_adapter'] = time.time() - start
-        print(f"[INFO] Loaded cached MultiLayer-Adapter. ({timings['load_cached_adapter']:.2f}s)", flush=True)
+        del adapter_state
+        gc.collect()
         
-        # Initialize pipeline
+        multiLayer_adapter.set_layerPE(transformer.layer_pe, transformer.max_layer_num)
+        timings['load_fused_adapter_weights'] = time.time() - start # 計時結束
+        
+        # 4. 組裝 Pipeline
         start = time.time()
-        print("[INFO] Initializing CustomFluxPipeline from cache...", flush=True)
         pipeline = CustomFluxPipelineCfgLayer.from_pretrained(
             config['pretrained_model_name_or_path'],
             transformer=transformer,
-            revision=config.get('revision', None),
-            variant=config.get('variant', None),
             torch_dtype=torch.bfloat16,
             cache_dir=config.get('cache_dir', None),
+            local_files_only=True,
         ).to("cuda")
         pipeline.set_multiLayerAdapter(multiLayer_adapter)
-        timings['init_pipeline'] = time.time() - start
-        print(f"[INFO] Initialized CustomFluxPipeline. ({timings['init_pipeline']:.2f}s)", flush=True)
+        timings['init_pipeline'] = time.time() - start # 計時結束
         
-        # Load pipeline LoRA weights (not cached, needs to be loaded each time)
-        start = time.time()
-        print("[INFO] Loading pipeline LoRA weights...", flush=True)
-        pipeline.load_lora_weights(config['lora_ckpt'], adapter_name="layer")
-        timings['load_pipeline_lora'] = time.time() - start
-        print(f"[INFO] Loaded pipeline LoRA weights. ({timings['load_pipeline_lora']:.2f}s)", flush=True)
-        
-        # Print timing summary
+        print("[INFO] Pipeline loaded from cache (LoRA is already fused).", flush=True)
+
         total_time = sum(timings.values())
         print("\n[INFO] ===== Pipeline Cache Load Timing Summary =====", flush=True)
         for step, duration in timings.items():
             print(f"  {step}: {duration:.2f}s ({duration/total_time*100:.1f}%)", flush=True)
         print(f"  Total: {total_time:.2f}s", flush=True)
         print("=" * 55, flush=True)
-        
+            
         return pipeline
         
     except Exception as e:
-        print(f"[WARNING] Failed to load from cache: {e}", flush=True)
-        print("[INFO] Falling back to full initialization...", flush=True)
+        print(f"[WARNING] Failed to load from cache: {e}")
         return None
-
-
+        
 # Initialize pipeline
 def initialize_pipeline(config):
     timings = {}
@@ -285,6 +285,8 @@ def get_input_box(layer_boxes):
 def inference_layout(config):
     if config['seed'] is not None:
         seed_everything(config['seed'])
+
+    os.makedirs(config['out_dir'], exist_ok=True)
     
     os.makedirs(config['save_dir'], exist_ok=True)
     os.makedirs(os.path.join(config['save_dir'], "merged"), exist_ok=True)
@@ -317,9 +319,17 @@ def inference_layout(config):
     
     if pipeline is None:
         pipeline = initialize_pipeline(config)
+    
+    print("[INFO] Enabling VAE Tiling & Slicing...")
+    pipeline.vae.enable_tiling()
+    pipeline.vae.enable_slicing() 
+    if hasattr(transp_vae, 'enable_tiling'):
+        transp_vae.enable_tiling()
+    if hasattr(transp_vae, 'enable_slicing'):
+        transp_vae.enable_slicing()
 
     # dataset = LayoutTrainDataset(config['data_dir'], split="test")
-    dataset = PicCollageDataset(split = "train")
+    dataset = PicCollageTestingDataset(image_root=config["image_root"], bboxs_json_file=config["bboxs_json_file"], captions_json_file=config["captions_json_file"])
     loader = DataLoader(dataset, batch_size=1, shuffle=True, num_workers=0, collate_fn=collate_fn)
 
     generator = torch.Generator(device=torch.device("cuda")).manual_seed(config['seed'])
@@ -333,8 +343,8 @@ def inference_layout(config):
         adapter_img = batch["whole_img"][0]
         caption = batch["caption"][0]
         layer_boxes = get_input_box(batch["layout"][0]) 
-        filename = batch["filename"].rsplit('.', 1)[0]
-        orig_W, orig_H = batch["orig_size"]
+        filename = batch["id"][0]
+        orig_W, orig_H = batch["orig_width"][0], batch["orig_height"][0]
 
         # Generate layers using pipeline
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
@@ -350,36 +360,49 @@ def inference_layout(config):
                 num_layers=len(layer_boxes),
                 sdxl_vae=transp_vae,  # Use transparent VAE
             )
-
         # Adjust x_hat range from [-1, 1] to [0, 1]
         x_hat = (x_hat + 1) / 2
 
         # Remove batch dimension and ensure float32 dtype
         x_hat = x_hat.squeeze(0).permute(1, 0, 2, 3).to(torch.float32)
 
-        x_hat = x_hat[1:]
-        merged_image = image[1]
-        image = image[1:]
+        x_hat_layers = x_hat[1:]
 
-        # Save transparent VAE decoded results
-        for layer_idx in range(x_hat.shape[0]):
-            layer = x_hat[layer_idx]
-            rgba_layer = (layer.permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
+        # 3. 【修正點 A】建立全透明畫布 (使用 orig_W, orig_H 原始尺寸！)
+        # 我們不使用 image[1] 當底圖，因為它的尺寸是被模型 resize 過的
+        final_composite = Image.new("RGBA", (orig_W, orig_H), (0, 0, 0, 0))
+
+        # 4. 整合迴圈：同時做 Resize、存檔與合成 (解決效能與尺寸問題)
+        for layer_idx in range(x_hat_layers.shape[0]):
+            
+            # --- 轉成圖片 ---
+            layer_tensor = x_hat_layers[layer_idx]
+            rgba_layer = (layer_tensor.permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
             rgba_image = Image.fromarray(rgba_layer, "RGBA")
-            resized_image = rgba_image.resize((orig_W, orig_H), Image.LANCZOS)
-            resized_image = convert_alpha_to_binary(resized_image)
-            resized_image.save(os.path.join(config["out_dir"], f"{filename}_{layer_idx}.png"))
+            
+            # --- 【修正點 B】統一 Resize ---
+            # 所有的圖層(含背景)都在這裡被縮放回原始尺寸
+            resized_layer = rgba_image.resize((orig_W, orig_H), Image.LANCZOS)
+            
+            # (選擇性) 二值化 Alpha，如果您需要銳利邊緣的話
+            if 'convert_alpha_to_binary' in globals():
+                save_layer = convert_alpha_to_binary(resized_layer)
+            else:
+                save_layer = resized_layer
 
-        # Composite background and foreground layers
-        for layer_idx in range(x_hat.shape[0]):
-            rgba_layer = (x_hat[layer_idx].permute(1, 2, 0).cpu().numpy() * 255).astype(np.uint8)
-            layer_image = Image.fromarray(rgba_layer, "RGBA")
-            merged_image = Image.alpha_composite(merged_image.convert('RGBA'), layer_image)
+            # --- 存單獨圖層 ---
+            save_layer.save(os.path.join(config["out_dir"], f"{filename}_{layer_idx}.png"))
+
+            # --- 【修正點 C】合成 ---
+            # 現在 final_composite 和 save_layer 都是 (orig_W, orig_H)
+            # 且 final_composite 是全透的，所以第一次迴圈就是把背景貼上去 (不會有重複疊加問題)
+            final_composite = Image.alpha_composite(final_composite, save_layer)
+
+        # 5. 儲存最終合成圖
+        final_composite.convert('RGB').save(os.path.join(config['save_dir'], "merged", f"{filename}.png"))
+        final_composite.save(os.path.join(config['save_dir'], "merged_rgba", f"{filename}.png"))
         
-        # Save final composite images
-        merged_image.convert('RGB').save(os.path.join(config['save_dir'], "merged", f"{filename}.png"))
-        # Save final composite RGBA image
-        merged_image.save(os.path.join(config['save_dir'], "merged_rgba", f"{filename}.png"))
+        print(f"  > Processed {filename} | Output Size: {orig_W}x{orig_H}")
         idx += 1
 
     del pipeline
