@@ -4,6 +4,8 @@ piccollage_qwen_images/
 inputs/
 inference_results_lora/
 inference_results_lora_test/
+inference_results_lora_test_original_format/
+inference_results_lora_test_original_formatt/
 inference_results/
 annotated_images/
 piccollage_qwen_images.zip

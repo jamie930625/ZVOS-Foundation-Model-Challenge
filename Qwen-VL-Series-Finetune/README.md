@@ -108,6 +108,8 @@ Install the required packages using `environment.yaml`.
 ### Using `requirements.txt`
 
 ```bash
+conda create -n qwen python=3.12
+conda activate qwen
 pip install -r requirements.txt -f https://download.pytorch.org/whl/cu128
 pip install qwen-vl-utils
 pip install flash-attn --no-build-isolation
@@ -116,6 +118,8 @@ pip install flash-attn --no-build-isolation
 ### Using `environment.yaml`
 
 ```bash
+apt-get update
+apt-get install -y zlib1g-dev libjpeg-dev
 conda env create -f environment.yaml
 conda activate qwen
 pip install qwen-vl-utils
