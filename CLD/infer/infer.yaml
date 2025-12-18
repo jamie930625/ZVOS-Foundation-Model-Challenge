@@ -1,0 +1,20 @@
+seed: 42
+max_layer_num: 52
+
+data_dir: "Path_to_dataset"
+pretrained_model_name_or_path: "/workspace/models/ckpt_pretrained/FLUX.pth"
+pretrained_adapter_path: "/workspace/models/ckpt_pretrained/Adapter.pth"
+transp_vae_path: "ckpt/trans_vae/0008000.pt"
+pretrained_lora_dir: "ckpt/pre_trained_LoRA"
+artplus_lora_dir: "ckpt/prism_ft_LoRA"
+lora_ckpt: "ckpt/decouple_LoRA/transformer"
+layer_ckpt: "ckpt/decouple_LoRA"
+adapter_lora_dir: "ckpt/decouple_LoRA/adapter"
+save_dir: ./testting
+out_dir: ./output
+image_root: /workspace/inputs
+bboxs_json_file: /workspace/all_results.json
+captions_json_file: /workspace/piccollage_captions_qwen3.json
+# Pipeline cache settings
+use_pipeline_cache: true
+pipeline_cache_dir: "/workspace/models/pipeline_cache"
