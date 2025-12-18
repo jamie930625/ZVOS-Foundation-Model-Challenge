@@ -1,0 +1,11 @@
+__pycache__/
+testing-set.zip
+piccollage_qwen_images/
+inputs/
+inference_results*/
+lora_*/
+annotated_images/
+output/
+first/
+first.zip
+piccollage_qwen_images.zip
