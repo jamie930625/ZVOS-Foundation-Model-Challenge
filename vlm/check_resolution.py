@@ -95,11 +95,11 @@ def generate_report(image_data, resolution_categories, exact_resolutions):
         lines.append(f"  {bar}")
         if resolution_categories[category]:
             # Show some example files
-            examples = resolution_categories[category][:5]
+            examples = resolution_categories[category][:12]
             for ex in examples:
                 lines.append(f"    - {ex['name']} ({ex['resolution']})")
-            if len(resolution_categories[category]) > 5:
-                lines.append(f"    ... and {len(resolution_categories[category]) - 5} more")
+            if len(resolution_categories[category]) > 12:
+                lines.append(f"    ... and {len(resolution_categories[category]) - 12} more")
     
     # Exact resolution counts
     lines.append("\n" + "=" * 80)

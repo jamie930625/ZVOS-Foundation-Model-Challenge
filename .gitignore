@@ -2,10 +2,10 @@ __pycache__/
 testing-set.zip
 piccollage_qwen_images/
 inputs/
-inference_results_lora/
-inference_results_lora_test/
-inference_results_lora_test_original_format/
-inference_results_lora_test_original_formatt/
-inference_results/
+inference_results*/
+lora_*/
 annotated_images/
+output/
+first/
+first.zip
 piccollage_qwen_images.zip

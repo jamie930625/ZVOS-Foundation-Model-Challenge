@@ -30,7 +30,7 @@ python src/train/train_sft.py \
     --num_lora_modules -1 \
     --model_id $MODEL_NAME \
     --data_path ../piccollage_qwen_ft_filtered1.json \
-    --image_folder ../../piccollage_qwen_images \
+    --image_folder ../piccollage_qwen_images \
     --remove_unused_columns False \
     --freeze_vision_tower False \
     --freeze_llm True \

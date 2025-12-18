@@ -320,7 +320,7 @@ BASE_MODEL_ID = "Qwen/Qwen3-VL-8B-Instruct"
 LORA_PATH = "./Qwen-VL-Series-Finetune/output/testing_lora/checkpoint-2000"
 
 DATASET_ID = "WalkerHsu/DLCV2025_final_project_piccollage"
-OUTPUT_DIR = "inference_results_lora_test_2000"
+OUTPUT_DIR = "inference_results_lora_test_2000_2"
 LOCAL_INPUT_DIR = "inputs"
 
 # Threshold: if shortest edge < 541, resize 2x
