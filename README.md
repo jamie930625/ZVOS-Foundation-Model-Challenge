@@ -146,14 +146,11 @@ This project requires two separate environments: one for the Qwen-VL series and 
 Use the following commands to set up the environment for the Qwen-VL fine-tuning and inference module.
 
 ```bash
-cd Qwen-VL-Series-Finetune
-apt-get update
-apt-get install -y zlib1g-dev libjpeg-dev
-conda env create -f environment.yaml
+conda create -n qwen python=3.12
 conda activate qwen
+pip install -r requirements.txt -f https://download.pytorch.org/whl/cu128
 pip install qwen-vl-utils
 pip install flash-attn --no-build-isolation
-cd ..
 ```
 
 ### 2. Set up CLD Environment
