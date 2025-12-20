@@ -152,6 +152,7 @@ conda activate qwen
 pip install -r requirements.txt -f https://download.pytorch.org/whl/cu128
 pip install qwen-vl-utils
 pip install flash-attn --no-build-isolation
+conda deactivate
 cd ..
 ```
 
