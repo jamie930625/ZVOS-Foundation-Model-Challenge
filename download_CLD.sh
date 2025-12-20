@@ -16,7 +16,7 @@ conda activate CLD
 export HF_TOKEN=$HF_TOKEN
 
 echo "Starting download..."
-python ./CLD/download_model.py ./CLD/FLUX_ckpt
+python ./CLD/download_model.py $2
 hf download thuteam/CLD --local-dir ./CLD/ckpt
 
 conda deactivate

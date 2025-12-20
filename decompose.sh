@@ -6,7 +6,11 @@ INPUT_DIR="/workspace/peer_review"
 TEMP_OUT_DIR="/workspace/temp_out"
 FINAL_OUT_DIR="/workspace/answer"
 QWEN_LORA_PATH="/workspace/final-project-challenge-2-linuswillcarry/Qwen-VL-Series-Finetune/checkpoint-2000"
+CLD_PATH="/workspace/final-project-challenge-2-linuswillcarry/CLD/FLUX_ckpt"
 # ===========================================
+
+PRETRAINED_MODEL_NAME_OR_PATH="${CLD_PATH%/}/FLUX.pth"
+PRETRAINED_ADAPTER_PATH="${CLD_PATH%/}/Adapter.pth"
 
 # Record script start time
 START_TOTAL=$(date +%s)
@@ -47,6 +51,8 @@ YAML_PATH="./CLD/infer/infer.yaml"
 sed -i "s@image_root:.*@image_root: $INPUT_DIR@g" "$YAML_PATH"
 sed -i "s@save_dir:.*@save_dir: $TEMP_OUT_DIR@g" "$YAML_PATH"
 sed -i "s@out_dir:.*@out_dir: $FINAL_OUT_DIR@g" "$YAML_PATH"
+sed -i "s@pretrained_model_name_or_path:.*@pretrained_model_name_or_path: $PRETRAINED_MODEL_NAME_OR_PATH@g" "$YAML_PATH"
+sed -i "s@pretrained_adapter_path:.*@pretrained_adapter_path: $PRETRAINED_ADAPTER_PATH@g" "$YAML_PATH"
 
 conda activate CLD
 

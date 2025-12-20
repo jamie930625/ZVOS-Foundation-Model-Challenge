@@ -186,7 +186,7 @@ Review the license agreement and click "Agree and access repository". Access is 
 Download the required CLD model weights using the provided script:
 
 ```bash
-bash download_CLD.sh $your_hf_token_here
+bash download_CLD.sh $your_hf_token_here $path_to_save_CLD_weights
 ```
 
 ### Qwen-VL LoRA Weights
@@ -206,6 +206,7 @@ Before running, edit the variables at the top of `decompose.sh` to match your lo
 * `TEMP_OUT_DIR`: A folder to store intermediate processing outputs.
 * `FINAL_OUT_DIR`: The folder where the final decomposition results will be saved.
 * `QWEN_LORA_PATH`: The path to your downloaded LoRA weights (from the link above).
+* `CLD_PATH`: The path to your CLD weights (same as the script above).
 
 ### Run
 ```bash
