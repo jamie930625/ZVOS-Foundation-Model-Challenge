@@ -180,7 +180,7 @@ To reproduce the training process, please refer to the `README` inside the `Qwen
 ### CLD Weights
 Download the required CLD model weights using the provided script:
 ```bash
-bash download_CLD.sh
+bash download_CLD.sh $your_hf_token_here
 ```
 
 ### Qwen-VL LoRA Weights
