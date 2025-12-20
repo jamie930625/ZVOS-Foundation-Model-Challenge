@@ -21,7 +21,7 @@ PROMPT_TEXT = (
     "1. Identify the design type and main subject. "
     "2. Briefly describe the visual style, colors, and key graphics. "
     "3. Naturally integrate the main text content into the sentence. "
-    "Constraint: Keep the description concise (between 40-60 words). Avoid flowery language; focus on the main layout structure."
+    "Constraint: Keep the description concise (less than 60 words). Avoid flowery language; focus on the main layout structure."
 )
 
 # ================= Tools =================

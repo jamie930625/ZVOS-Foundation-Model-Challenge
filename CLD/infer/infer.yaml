@@ -10,11 +10,11 @@ artplus_lora_dir: "ckpt/prism_ft_LoRA"
 lora_ckpt: "ckpt/decouple_LoRA/transformer"
 layer_ckpt: "ckpt/decouple_LoRA"
 adapter_lora_dir: "ckpt/decouple_LoRA/adapter"
-save_dir: ./testting
-out_dir: ./output
-image_root: /workspace/inputs
-bboxs_json_file: /workspace/all_results.json
-captions_json_file: /workspace/piccollage_captions_qwen3.json
+save_dir: /workspace/temp_out
+out_dir: /workspace/answer
+image_root: /workspace/peer_review
+bboxs_json_file: /workspace/temp_out/all_results.json
+captions_json_file: /workspace/temp_out/piccollage_captions_qwen3.json
 # Pipeline cache settings
-use_pipeline_cache: true
+use_pipeline_cache: false
 pipeline_cache_dir: "/workspace/models/pipeline_cache"

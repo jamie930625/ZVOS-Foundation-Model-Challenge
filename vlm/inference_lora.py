@@ -317,11 +317,7 @@ from peft import PeftModel
 
 # ================= 1. Configuration =================
 BASE_MODEL_ID = "Qwen/Qwen3-VL-8B-Instruct"
-LORA_PATH = "./Qwen-VL-Series-Finetune/output/testing_lora/checkpoint-2000"
-
 DATASET_ID = "WalkerHsu/DLCV2025_final_project_piccollage"
-OUTPUT_DIR = "inference_results_lora_test_2000_2"
-LOCAL_INPUT_DIR = "inputs"
 
 # Threshold: if shortest edge < 541, resize 2x
 MIN_RESOLUTION = 541
@@ -336,10 +332,20 @@ PROMPT_TEXT = (
 
 def get_args():
     parser = argparse.ArgumentParser(description="Qwen-VL Inference Switcher")
+    parser.add_argument("--lora_path", type=str, 
+                        default="./Qwen-VL-Series-Finetune/output/testing_lora/checkpoint-2000",
+                        help="Path to the trained LoRA adapter")
+    parser.add_argument("--output_dir", type=str, 
+                        default="inference_results_lora_test_2000",
+                        help="Directory to save visualization and JSON results")
+    parser.add_argument("--input_dir", type=str, 
+                        default="input",
+                        help="source images directory")
     parser.add_argument("--mode", type=str, default="local", choices=["dataset", "local"], 
                         help="Choose inference source: 'dataset' (HuggingFace) or 'local' (inputs folder)")
     parser.add_argument("--num_images", type=int, default=64, 
                         help="Number of images to test (only affects dataset mode)")
+    
     return parser.parse_args()
 
 def get_color(layer_id):
@@ -479,8 +485,10 @@ def load_local_images(input_dir):
 
 def main():
     args = get_args()
+    LORA_PATH = args.lora_path
+    OUTPUT_DIR = args.output_dir
+    LOCAL_INPUT_DIR = args.input_dir
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    
     print(f"[INFO] Mode: {args.mode}")
     print(f"[INFO] Using Device: CUDA")
     
@@ -550,10 +558,15 @@ def main():
             return_tensors="pt",
         ).to("cuda")
         
-        generated_ids = model.generate(**inputs, max_new_tokens=1440)
+        generated_ids = model.generate(**inputs, max_new_tokens=2048)
         generated_ids_trimmed = [out_ids[len(in_ids):] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)]
         output_text = processor.batch_decode(generated_ids_trimmed, skip_special_tokens=False, clean_up_tokenization_spaces=False)[0]
         
+        preview_text = output_text.strip()
+        if len(preview_text) > 300:
+            print(f"[Raw Output Preview]: {preview_text[:300]} ... (truncated)")
+        else:
+            print(f"[Raw Output]: {preview_text}")
         # Get boxes in 0-1000 format directly
         parsed_boxes = parse_fine_tuned_json(output_text)
         
