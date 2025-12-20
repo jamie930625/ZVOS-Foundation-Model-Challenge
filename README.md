@@ -179,7 +179,7 @@ To reproduce the training process, please refer to the `README` inside the `Qwen
 
 ### CLD Weights
 
-Visit the [FLUX](https://huggingface.co "black-forest-labs/FLUX.1-dev") page.
+Visit the [FLUX](https://huggingface.co/black-forest-labs/FLUX.1-dev) page.
 
 Review the license agreement and click "Agree and access repository". Access is usually granted immediately.
 
