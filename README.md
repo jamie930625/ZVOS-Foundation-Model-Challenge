@@ -178,7 +178,13 @@ To reproduce the training process, please refer to the `README` inside the `Qwen
 ## 📥 Pre-trained Models
 
 ### CLD Weights
+
+Visit the [FLUX](https://huggingface.co "black-forest-labs/FLUX.1-dev") page.
+
+Review the license agreement and click "Agree and access repository". Access is usually granted immediately.
+
 Download the required CLD model weights using the provided script:
+
 ```bash
 bash download_CLD.sh $your_hf_token_here
 ```
