@@ -7,6 +7,7 @@ s[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-rea
 
 This repository contains the official evaluation framework and dataset utilities for Challenge 2 of the 2025 Deep Learning for Computer Vision (DLCV) final project.
 <img width="841" height="463" alt="image" src="https://github.com/user-attachments/assets/11099541-2959-4a83-a28e-69efe3e8da7a" />
+<img width="466" height="528" alt="image" src="https://github.com/user-attachments/assets/4b279de0-5fb3-4d7e-bf9e-41fedcb923a7" />
 
 ## 📌 Task Overview
 
