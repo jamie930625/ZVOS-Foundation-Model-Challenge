@@ -10,23 +10,23 @@ from transformers import AutoModelForImageTextToText, AutoProcessor
 from qwen_vl_utils import process_vision_info
 from datasets import load_dataset
 
-# ================= 1. 設定區域 (Configuration) =================
-# 模型設定
-MODEL_ID = "Qwen/Qwen3-VL-8B-Instruct"  # 或是 Qwen/Qwen2.5-VL-7B-Instruct
+# ================= 1. configuration =================
+# model
+MODEL_ID = "Qwen/Qwen3-VL-8B-Instruct"  # or Qwen/Qwen2.5-VL-7B-Instruct
 DATASET_ID = "WalkerHsu/DLCV2025_final_project_piccollage"
 
-# 輸出設定
+# output
 OUTPUT_DIR = "inference_results"
-LOCAL_INPUT_DIR = "inputs"  # 本地圖片資料夾
+LOCAL_INPUT_DIR = "inputs"  # local image folder
 
-# Prompt：維持之前的設定
+# prompt
 PROMPT_TEXT = (
     "Perform layer decomposition on this image. "
     "Detect all layout elements and output their bounding boxes followed by their layer index (e.g., L0, L1) in json format. "
     "L0 represents the background/bottom layer. Higher indices indicate elements stacked on top."
 )
 
-# ================= 2. 解析與視覺化工具 (Utils) =================
+# ================= 2. parsing and visualization utils =================
 
 def get_args():
     parser = argparse.ArgumentParser(description="Qwen-VL Inference Switcher")
@@ -47,7 +47,7 @@ def get_color(layer_id):
 def parse_qwen_output(output_text, img_width, img_height):
     results = []
     
-    # 策略 A: 解析 JSON
+    # strategy A: parse JSON
     if "```json" in output_text or ("[" in output_text and "bbox_2d" in output_text):
         try:
             json_str = output_text
@@ -81,7 +81,7 @@ def parse_qwen_output(output_text, img_width, img_height):
         except Exception:
             pass
 
-    # 策略 B: 解析 Raw Token
+    # strategy B: parse raw tokens
     pattern = r"<\|box_start\|>\((\d+),(\d+)\),\((\d+),(\d+)\)<\|box_end\|>(.*?)(?=<\|box_start\|>|$)"
     matches = re.findall(pattern, output_text, re.DOTALL)
     
@@ -148,7 +148,7 @@ def visualize_result(image, output_text, save_path):
     print(f"[SUCCESS] Saved visualization to {save_path}")
 
 def load_local_images(input_dir):
-    """讀取 inputs 資料夾下的所有圖片"""
+    """Read all images in the inputs folder."""
     valid_exts = ['*.png', '*.jpg', '*.jpeg', '*.bmp', '*.webp']
     image_paths = []
     for ext in valid_exts:
@@ -164,7 +164,7 @@ def load_local_images(input_dir):
         except Exception as e:
             print(f"[WARN] Failed to load {path}: {e}")
 
-# ================= 3. 主程式 (A40 Optimized) =================
+# ================= 3. main (optimized for A40) =================
 
 def main():
     args = get_args()
@@ -174,22 +174,22 @@ def main():
     print(f"[INFO] Using Device: CUDA (Ampere A40)")
     print(f"[INFO] Model: {MODEL_ID}")
     
-    # --- A. 載入模型 (原生 bfloat16 + Flash Attention 2) ---
+    # --- A. load the model (bfloat16 + Flash Attention 2) ---
     try:
         model = AutoModelForImageTextToText.from_pretrained(
             MODEL_ID,
-            torch_dtype=torch.bfloat16,            # A40 支援 bfloat16
-            attn_implementation="flash_attention_2", # 開啟 Flash Attention 加速
+            torch_dtype=torch.bfloat16,
+            attn_implementation="flash_attention_2",
             device_map="auto"
         )
         processor = AutoProcessor.from_pretrained(MODEL_ID)
         print("[INFO] Model loaded with Flash Attention 2 & bfloat16.")
     except Exception as e:
         print(f"[ERROR] Model load failed: {e}")
-        print("請確認已安裝 flash-attn: pip install flash-attn --no-build-isolation")
+        print("Make sure flash-attn is installed: pip install flash-attn --no-build-isolation")
         return
 
-    # --- B. 選擇資料來源 ---
+    # --- B. select the data source ---
     if args.mode == "dataset":
         print(f"[INFO] Streaming dataset: {DATASET_ID}...")
         ds = load_dataset(DATASET_ID, split="train", streaming=True)
@@ -203,7 +203,7 @@ def main():
         data_iterable = load_local_images(LOCAL_INPUT_DIR)
         limit = 99999
 
-    # --- C. 批次推論 ---
+    # --- C. batch inference ---
     print(f"[INFO] Starting inference...")
     
     for i, example in enumerate(data_iterable):
@@ -221,7 +221,7 @@ def main():
         if image.mode != "RGB":
             image = image.convert("RGB")
             
-        # 1. 建構輸入
+        # 1. build inputs
         messages = [{
             "role": "user",
             "content": [
@@ -230,7 +230,7 @@ def main():
             ],
         }]
         
-        # 2. 預處理
+        # 2. preprocess
         text_input = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         image_inputs, video_inputs = process_vision_info(messages)
         
@@ -242,14 +242,14 @@ def main():
             return_tensors="pt",
         ).to("cuda")
         
-        # 3. 生成 (Inference)
+        # 3. generate
         generated_ids = model.generate(**inputs, max_new_tokens=1024)
         
         generated_ids_trimmed = [
             out_ids[len(in_ids):] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)
         ]
         
-        # 4. 解碼
+        # 4. decode
         output_text = processor.batch_decode(
             generated_ids_trimmed, 
             skip_special_tokens=False, 
@@ -258,7 +258,7 @@ def main():
         
         print("Model Output Snippet:", output_text[:200] + "..." if len(output_text) > 200 else output_text)
         
-        # 5. 視覺化與存檔
+        # 5. visualize and save
         prefix = "dataset" if args.mode == "dataset" else "local"
         save_filename = os.path.join(OUTPUT_DIR, f"{prefix}_{safe_id}.png")
         visualize_result(image, output_text, save_filename)

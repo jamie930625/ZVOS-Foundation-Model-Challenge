@@ -1,151 +1,45 @@
-s[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/YIWZWoQd)
-# 2025 DLCV Final Project: Challenge 2 - Layer Decomposition
+# PicCollage Layer Decomposition
 
-**Collaboration with PicCollage**
+**1st place on Codabench** in Challenge 2 of the NTU Deep Learning for Computer Vision (DLCV) 2025 final project, a layer decomposition challenge run with PicCollage. Team project with four members.
 
-**Slides:** https://docs.google.com/presentation/d/1wbZBPT7-C7j0wt5RqpNxZMWoqZKYw1fdizRz9hojfeQ/edit?usp=sharing
+Given one flattened design image, the system decomposes it into an ordered stack of RGBA layers (background to foreground) that reconstructs the original image when composited.
 
-This repository contains the official evaluation framework and dataset utilities for Challenge 2 of the 2025 Deep Learning for Computer Vision (DLCV) final project.
-<img width="841" height="463" alt="image" src="https://github.com/user-attachments/assets/11099541-2959-4a83-a28e-69efe3e8da7a" />
-<img width="466" height="528" alt="image" src="https://github.com/user-attachments/assets/4b279de0-5fb3-4d7e-bf9e-41fedcb923a7" />
+<img width="841" height="463" alt="Layer decomposition task" src="https://github.com/user-attachments/assets/11099541-2959-4a83-a28e-69efe3e8da7a" />
+<img width="466" height="528" alt="Layer decomposition example" src="https://github.com/user-attachments/assets/4b279de0-5fb3-4d7e-bf9e-41fedcb923a7" />
 
-## 📌 Task Overview
+## Method
 
-The goal of this challenge is **Layer Decomposition**. Given a single flattened input image, your model must decompose it into a sequence of layers (RGBA) that, when composited from bottom to top, reconstruct the original image.
+The pipeline has two stages (`decompose.sh`):
 
-Unlike standard layer decomposition tasks, this challenge involves:
-* **Complex Samples:** High variability in element patterns and number of layers.
-* **Overlapping Elements:** Significant occlusion between layers that requires inpainting/generation.
-* **Ordering:** The output order matters (background → foreground).
+1. **Element detection with a fine-tuned VLM.** Qwen-VL, fine-tuned with LoRA, predicts a bounding box and layer index for each design element. It replaced a YOLO detector, which missed elements that overlap. Qwen-VL also writes a caption for each image.
+2. **Layer generation with diffusion.** [CLD (Controllable Layer Decomposition)](http://arxiv.org/abs/2511.16249), a FLUX-based multi-layer diffusion model with an MMDiT backbone, takes the image, the boxes, and the captions, and generates each RGBA layer, including the parts hidden behind other elements. CLD is used without fine-tuning.
 
-#### Test Set Assumptions
-1. **Opacity:** All layers are fully opaque (opacity = 1.0).  
-2. **Background:** A background layer is always present.
+## Results
 
----
+| Configuration | Score |
+|---|---|
+| **Final system** | **86.53** |
+| LoRA rank 64 → 32 | 84.54 |
+| Without captions | 86.24 |
 
-## 📂 Dataset
+The poster (`poster.pdf`) also compares YOLO with Qwen-VL detection and low with high input resolution.
 
-The dataset contains raster graphic designs with metadata and pre-rendered elements.
+## Repository structure
 
-**Download:** https://huggingface.co/datasets/WalkerHsu/DLCV2025_final_project_piccollage
-
-### Data Structure
-
-Each sample includes:
-
-#### 1. Canvas-Level Information
-- `canvas_width`, `canvas_height`
-- `image`: fully-rendered RGB image (input)
-- Metadata (format, tags)
-
-#### 2. Element-Level Information
-- Sequence of elements (image, SVG, text, background)
-- Pre-rendered PNG with alpha
-- Geometry: `left`, `top`, `width`, `height`, `rotation_angle`
-- Ground Truth generation uses `src/utils/crello_utils.py`
-
----
-
-## 📁 Repository Structure
-
-```
-.
-├── eval.py                 # Main entry point for evaluation
-├── pyproject.toml          # Project dependencies (uv)
-├── uv.lock                 # Dependency lock file
-├── src/
-│   ├── evaluator.py        # Core evaluation logic
-│   ├── match.py            # Layer matching algorithms
-│   ├── render.py           # Compositing utilities
-│   └── utils/
-│       ├── crello_utils.py # Dataset processing
-│       └── metrics.py      # Low-level metric functions
-└── test/
-    ├── test_evaluator.py             # Unit tests
-    ├── test_evaluator_real_data.py   # Integration tests (Real Data)
-    └── test_evaluator_performance.py # Performance & Stress tests
+```text
+decompose.sh                  # end-to-end inference pipeline
+vlm/                          # Qwen-VL data preparation, LoRA inference, captioning, data analysis
+Qwen-VL-Series-Finetune/      # LoRA fine-tuning code (third-party, see Acknowledgements)
+CLD/                          # layer generation model (third-party, see Acknowledgements)
+src/, eval.py, test/          # official evaluation framework provided by the course
+poster.pdf                    # project poster
 ```
 
-#### Source Code 
+## Installation
 
-- **eval.py** — Loads dataset, generates GT, runs inference, prints scores  
-- **src/evaluator.py** — Main evaluator (reconstruction score, layer scores, penalties)  
-- **src/match.py** — Matching predicted → GT layers  
-- **src/render.py** — Alpha compositing (to produce a single flattened image.)  
-- **src/utils/metrics.py** — L1 loss & masked L1  
-- **src/utils/crello_utils.py** — Transforms raw Crello metadata (x, y, rotation, width) into correctly positioned ground truth layers on the canvas.
+Two separate environments are needed: one for Qwen-VL and one for CLD.
 
-#### Tests
-
-- **test_evaluator.py** — Synthetic unit tests  
-- **test_evaluator_real_data.py** — Real data tests  
-- **test_evaluator_performance.py** — Stress/performance tests. Checks speed, memory usage, and stability.
-
----
-
-## 🚀 Usage
-
-#### Install (uv recommended)
-
-```bash
-uv sync
-```
-
-or
-
-```bash
-pip install -r requirements.txt
-```
-
-#### Run Evaluation
-
-```bash
-# Evaluate sample at index 0
-uv run python eval.py --sample_index 0
-```
-
-#### Run Tests
-
-```bash
-# 1. Run standard unit tests (Synthetic data)
-python -m unittest test/test_evaluator.py
-# 2. Run real data tests (Requires downloaded dataset in output_test/)
-python -m unittest test/test_evaluator_real_data.py
-# 3. Run performance benchmarks (Stress testing)
-python -m unittest test/test_evaluator_performance.py
-```
-
----
-
-## 🚫 Rules & Restrictions
-
-Violations result in **0 score**.
-
-- No recovering ground truth layer metadata  
-- No external data  
-- No paid/closed-source API models (GPT‑4o, Claude, Midjourney, etc.)  
-- Must be fully reproducible  
-
----
-
-# Submission Rules
-### Deadline
-114/12/22 (Mon.) 23:59 (GMT+8)
-    
-# Q&A
-If you have any problems related to Final Project, you may
-- Use TA hours
-- Contact TAs by e-mail ([ntu-dlcv-2025-fall-ta@googlegroups.com](mailto:ntu-dlcv-2025-fall-ta@googlegroups.com))
-- Post your question under Final Project FAQ section in NTU Cool Discussion
-
-
-## 🛠️ Installation & Requirements
-
-This project requires two separate environments: one for the Qwen-VL series and one for CLD.
-
-### 1. Set up Qwen-VL Environment
-Use the following commands to set up the environment for the Qwen-VL fine-tuning and inference module.
+**Qwen-VL**
 
 ```bash
 cd Qwen-VL-Series-Finetune
@@ -158,62 +52,74 @@ conda deactivate
 cd ..
 ```
 
-### 2. Set up CLD Environment
+**CLD**
+
 ```bash
 cd CLD
 conda env create -f environment.yml
 cd ..
 ```
 
----
+## Training
 
-## 🏋️ Training
+CLD is not fine-tuned. Qwen-VL-Instruct is fine-tuned with LoRA for layer detection; see the README in `Qwen-VL-Series-Finetune/`. A GPU with at least 48 GB of memory is recommended.
 
-We do not fine-tune the CLD model. Instead, we fine-tune **Qwen-VL-Instruct** using LoRA (Low-Rank Adaptation) specifically for layer detection tasks.
+## Pre-trained weights
 
-To reproduce the training process, please refer to the `README` inside the `Qwen-VL-Series-Finetune` folder.
-
-> **Hardware Note:** We recommend using a GPU with at least **48GB of VRAM** to fine-tune Qwen.
-
----
-
-## 📥 Pre-trained Models
-
-### CLD Weights
-
-Visit the [FLUX](https://huggingface.co/black-forest-labs/FLUX.1-dev) page.
-
-Review the license agreement and click "Agree and access repository". Access is usually granted immediately.
-
-Download the required CLD model weights using the provided script:
+**CLD:** accept the license on the [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) page, then run:
 
 ```bash
-bash download_CLD.sh $your_hf_token_here $path_to_save_CLD_weights
+bash download_CLD.sh <your_hf_token> <path_to_save_CLD_weights>
 ```
 
-### Qwen-VL LoRA Weights
-You can download our pre-trained LoRA weights from Hugging Face:
-🔗 **[zhanzhongrui/dlcv-qwen-vl-finetune2000](https://huggingface.co/zhanzhongrui/dlcv-qwen-vl-finetune2000)**
+**Qwen-VL LoRA:** [zhanzhongrui/dlcv-qwen-vl-finetune2000](https://huggingface.co/zhanzhongrui/dlcv-qwen-vl-finetune2000)
 
----
+## Inference
 
-## ⚡ Inference
+Edit the paths at the top of `decompose.sh` (`INPUT_DIR`, `TEMP_OUT_DIR`, `FINAL_OUT_DIR`, `QWEN_LORA_PATH`, `CLD_PATH`), then run:
 
-Use the `decompose.sh` script to run the decomposition pipeline.
-
-### Configuration
-Before running, edit the variables at the top of `decompose.sh` to match your local paths:
-
-* `INPUT_DIR`: The folder containing the images you want to decompose.
-* `TEMP_OUT_DIR`: A folder to store intermediate processing outputs.
-* `FINAL_OUT_DIR`: The folder where the final decomposition results will be saved.
-* `QWEN_LORA_PATH`: The path to your downloaded LoRA weights (from the link above).
-* `CLD_PATH`: The path to your CLD weights (same as the script above).
-
-### Run
 ```bash
 bash decompose.sh
 ```
 
-> **Hardware Note:**  We recommend using a GPU with at least **80GB of VRAM** for inferencce.
+A GPU with about 80 GB of memory is recommended.
 
+## Acknowledgements
+
+- [CLD](https://monkek123King.github.io/CLD_page): Controllable Layer Decomposition for Reversible Multi-Layer Image Generation (MIT License).
+- [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen2-VL-Finetune) by 2U1 (Apache License 2.0).
+- The dataset and evaluation framework were provided by the NTU DLCV 2025 course and PicCollage.
+
+---
+
+## Original challenge description
+
+The goal of the challenge is **layer decomposition**. Given a single flattened input image, a model must decompose it into a sequence of RGBA layers that reconstruct the original image when composited from bottom to top.
+
+The challenge involves:
+
+- **Complex samples:** high variability in element patterns and number of layers.
+- **Overlapping elements:** significant occlusion between layers, which requires inpainting or generation.
+- **Ordering:** the output order matters (background to foreground).
+
+Test-set assumptions: all layers are fully opaque, and a background layer is always present.
+
+**Dataset:** raster graphic designs with metadata and pre-rendered elements, available on [Hugging Face](https://huggingface.co/datasets/WalkerHsu/DLCV2025_final_project_piccollage). Each sample includes the canvas size, the rendered input image, and a sequence of elements (image, SVG, text, background) with pre-rendered RGBA images and geometry.
+
+**Evaluation framework** (provided by the course):
+
+```text
+eval.py                     # loads data, generates ground truth, runs inference, prints scores
+src/evaluator.py            # reconstruction score, layer scores, penalties
+src/match.py                # matches predicted layers to ground-truth layers
+src/render.py               # alpha compositing
+src/utils/metrics.py        # L1 and masked L1
+src/utils/crello_utils.py   # builds ground-truth layers from Crello metadata
+test/                       # unit, real-data, and performance tests
+```
+
+```bash
+uv sync                                     # or: pip install -r requirements.txt
+uv run python eval.py --sample_index 0      # evaluate one sample
+python -m unittest test/test_evaluator.py   # unit tests
+```

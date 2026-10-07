@@ -2,15 +2,15 @@ import json
 import re
 import os
 
-# ================= 設定 =================
-JSON_PATH = "./piccollage_qwen_ft.json"  # 輸入檔案
-OUTPUT_PATH = "./piccollage_qwen_ft_filtered1.json"  # 輸出檔案
+# ================= settings =================
+JSON_PATH = "./piccollage_qwen_ft.json"  # input file
+OUTPUT_PATH = "./piccollage_qwen_ft_filtered1.json"  # output file
 MAX_LAYER_INDEX = 30  
 # =======================================
 
 def extract_max_layer(gpt_value):
     """
-    從 GPT 的回應字串中解析出最大的 Layer Index
+    Parse the largest layer index from the assistant response string.
     """
     try:
         data = json.loads(gpt_value)
@@ -38,7 +38,7 @@ def extract_max_layer(gpt_value):
 
 def main():
     if not os.path.exists(JSON_PATH):
-        print(f"[ERROR] 找不到檔案: {JSON_PATH}")
+        print(f"[ERROR] File not found: {JSON_PATH}")
         return
 
     print(f"[INFO] Loading {JSON_PATH} ...")
@@ -59,20 +59,20 @@ def main():
         
         max_l = extract_max_layer(gpt_response)
         
-        # 保留 max_layer_index <= 39 的資料
+        # keep samples with max_layer_index <= 39
         if max_l <= MAX_LAYER_INDEX:
             filtered_dataset.append(item)
         else:
             removed_count += 1
             print(f"[REMOVED] Image with max layer L{max_l}")
 
-    # 儲存過濾後的資料
+    # save the filtered data
     print(f"\n[INFO] Saving filtered dataset to {OUTPUT_PATH} ...")
     with open(OUTPUT_PATH, 'w', encoding='utf-8') as f:
         json.dump(filtered_dataset, f, ensure_ascii=False, indent=2)
 
     print("\n" + "="*40)
-    print(f"📊 Filtering Complete")
+    print(f"Filtering Complete")
     print("="*40)
     print(f"Original: {len(dataset)} images")
     print(f"Removed:  {removed_count} images (layers > L{MAX_LAYER_INDEX})")

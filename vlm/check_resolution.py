@@ -83,7 +83,7 @@ def generate_report(image_data, resolution_categories, exact_resolutions):
     
     # Resolution range distribution
     lines.append("\n" + "=" * 80)
-    lines.append("📊 DISTRIBUTION BY RESOLUTION RANGE")
+    lines.append("DISTRIBUTION BY RESOLUTION RANGE")
     lines.append("=" * 80)
     
     for category in RESOLUTION_RANGES.keys():
@@ -103,7 +103,7 @@ def generate_report(image_data, resolution_categories, exact_resolutions):
     
     # Exact resolution counts
     lines.append("\n" + "=" * 80)
-    lines.append("📐 EXACT RESOLUTION COUNTS (Top 15)")
+    lines.append("EXACT RESOLUTION COUNTS (Top 15)")
     lines.append("=" * 80)
     
     sorted_resolutions = sorted(exact_resolutions.items(), key=lambda x: x[1], reverse=True)[:15]
@@ -114,7 +114,7 @@ def generate_report(image_data, resolution_categories, exact_resolutions):
     
     # Summary table
     lines.append("\n" + "=" * 80)
-    lines.append("📋 SUMMARY TABLE")
+    lines.append("SUMMARY TABLE")
     lines.append("=" * 80)
     lines.append(f"{'Category':<25} {'Count':>8} {'Percentage':>12}")
     lines.append("-" * 50)
